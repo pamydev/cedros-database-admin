@@ -24,16 +24,16 @@
     },
     "workbench.experimental.modernUI": true,
     "workbench.editor.tabSizing": "fit",
-    "workbench.experimental.modernUIEditorTabStyle": "connected",
+    "workbench.experimental.modernUIEditorTabStyle": "pill",
     "window.density.layout": "default",
 
     "winnetoujs.fullPath": "/Users/pamydev/CedrosDev/cedros-database-admin/src/winnetoujs",
-    "workbench.colorTheme": "Turbo Pascal Modern",
-    // "editor.fontFamily": "JetBrains Mono",
-    "editor.fontFamily": "Victor Mono",
+    "workbench.colorTheme": "watermelon",
+    "editor.fontFamily": "JetBrains Mono",
+    // "editor.fontFamily": "Victor Mono",
     "editor.fontSize": 13,
-    "editor.fontWeight": "600",
-    "editor.lineHeight": 28,
+    "editor.fontWeight": "400",
+    "editor.lineHeight": 2,
     "editor.semanticHighlighting.enabled": true,
     "editor.tokenColorCustomizations": {
       "[Turbo Pascal Modern]": {
@@ -56,111 +56,6 @@
             ],
             "settings": {
               "foreground": "#F38BB9",
-            },
-          },
-          {
-            "scope": [
-              "entity.name.function",
-              "support.function",
-              "meta.function-call",
-              "variable.function",
-            ],
-            "settings": {
-              "foreground": "#82AAFF",
-            },
-          },
-          {
-            "scope": [
-              "entity.name.type",
-              "entity.name.class",
-              "support.class",
-              "support.type",
-              "storage.type.interface",
-            ],
-            "settings": {
-              "foreground": "#77C9C5",
-            },
-          },
-          {
-            "scope": [
-              "variable",
-              "variable.other.readwrite",
-              "variable.parameter",
-            ],
-            "settings": {
-              "foreground": "#B4BDCC",
-            },
-          },
-          {
-            "scope": [
-              "variable.other.property",
-              "support.variable.property",
-              "meta.object-literal.key",
-              "entity.other.attribute-name",
-            ],
-            "settings": {
-              "foreground": "#9CB9E4",
-            },
-          },
-          {
-            "scope": ["string", "string.quoted", "string.template"],
-            "settings": {
-              "foreground": "#A6D6A0",
-            },
-          },
-          {
-            "scope": [
-              "constant.numeric",
-              "constant.language.boolean",
-              "constant.language.null",
-              "constant.language.undefined",
-            ],
-            "settings": {
-              "foreground": "#F1B8D0",
-            },
-          },
-          {
-            "scope": [
-              "keyword.operator",
-              "punctuation",
-              "meta.brace",
-              "meta.delimiter",
-            ],
-            "settings": {
-              "foreground": "#8793A7",
-            },
-          },
-          {
-            "scope": ["entity.name.tag", "support.type.property-name.css"],
-            "settings": {
-              "foreground": "#82AAFF",
-            },
-          },
-          {
-            "scope": [
-              "entity.other.attribute-name.html",
-              "entity.other.attribute-name.id",
-              "entity.other.attribute-name.class",
-            ],
-            "settings": {
-              "foreground": "#F38BB9",
-            },
-          },
-          {
-            "scope": [
-              "support.constant.property-value.css",
-              "constant.other.color",
-              "constant.numeric.css",
-            ],
-            "settings": {
-              "foreground": "#A6D6A0",
-            },
-          },
-          {
-            "scope": ["comment", "punctuation.definition.comment"],
-            "settings": {
-              "foreground": "#8A94A6",
-              "fontStyle": "italic",
             },
           },
         ],

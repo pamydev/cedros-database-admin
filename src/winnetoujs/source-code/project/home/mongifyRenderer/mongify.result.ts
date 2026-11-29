@@ -36,10 +36,6 @@ export const printMongifyResult = (arg0: {
 
     const content = arg0.result;
 
-    console.log({
-      objectKeys: Object.keys(content[0]),
-    });
-
     if (Object.keys(content[0])[0] == "0") {
       new $div({
         content: "No data available",
@@ -63,7 +59,6 @@ export const printMongifyResult = (arg0: {
         if (keys.includes(column)) {
           const key = column;
           const value = obj[key];
-          console.log("typeof value", typeof value);
           new $td({
             content:
               typeof value !== "string" &&
@@ -71,6 +66,8 @@ export const printMongifyResult = (arg0: {
               typeof value !== "boolean"
                 ? JSON.stringify(value)
                 : value,
+            style:
+              "max-width: 200px; word-break: break-word; vertical-align: top;",
           }).create(tr);
         }
       });

@@ -1454,6 +1454,7 @@ var $td = class _$td extends Constructos {
   /**
    * 
    * @param {object} elements
+   * @param {any} [elements.style]  
    * @param {any} elements.content  
    * @param {object} [options]
    * @param {string} [options.identifier]
@@ -1480,7 +1481,7 @@ var $td = class _$td extends Constructos {
    */
   code(props) {
     return `
-  <td id="td-win-${this.identifier}">${(props == null ? void 0 : props.content) || ""}</td>
+  <td id="td-win-${this.identifier}" style="${(props == null ? void 0 : props.style) || ""}">${(props == null ? void 0 : props.content) || ""}</td>
 `;
   }
   /**
@@ -2785,9 +2786,6 @@ var printMongifyResult = (arg0) => {
       class: "mongify-output"
     }).create(output).ids.div;
     const content = arg0.result;
-    console.log({
-      objectKeys: Object.keys(content[0])
-    });
     if (Object.keys(content[0])[0] == "0") {
       new $div({
         content: "No data available"
@@ -2808,9 +2806,9 @@ var printMongifyResult = (arg0) => {
         if (keys.includes(column)) {
           const key = column;
           const value = obj[key];
-          console.log("typeof value", typeof value);
           new $td({
-            content: typeof value !== "string" && typeof value !== "number" && typeof value !== "boolean" ? JSON.stringify(value) : value
+            content: typeof value !== "string" && typeof value !== "number" && typeof value !== "boolean" ? JSON.stringify(value) : value,
+            style: "max-width: 200px; word-break: break-word; vertical-align: top;"
           }).create(tr);
         }
       });

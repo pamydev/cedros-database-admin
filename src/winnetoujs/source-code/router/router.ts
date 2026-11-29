@@ -49,7 +49,6 @@ class MyRouter {
       set: () => {
         this.routes["/about"] = () => {
           leftMenu.render();
-
           this.hideScreens();
           manualMenuEffect("about");
           aboutScreen.render();

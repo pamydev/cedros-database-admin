@@ -1011,6 +1011,7 @@ export class $td extends Constructos {
  /**
   * 
   * @param {object} elements
+  * @param {any} [elements.style]  
   * @param {any} elements.content  
   * @param {object} [options]
   * @param {string} [options.identifier]
@@ -1037,7 +1038,7 @@ export class $td extends Constructos {
   */
  code (props) {
   return `
-  <td id="td-win-${this.identifier}">${props?.content || ""}</td>
+  <td id="td-win-${this.identifier}" style="${props?.style || ""}">${props?.content || ""}</td>
 `;
  }
  /**
