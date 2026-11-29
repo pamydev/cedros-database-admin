@@ -92,7 +92,7 @@ export const setCursorPositionInEndOfLine = (textEl: HTMLElement) => {
   textEl.focus();
 };
 
-function getNextCharacter(codeEditor: HTMLElement) {
+export function getNextCharacter(codeEditor: HTMLElement) {
   const selection = window.getSelection();
   if (!selection || !selection.rangeCount) return "";
   const range = selection.getRangeAt(0).cloneRange();
@@ -102,23 +102,25 @@ function getNextCharacter(codeEditor: HTMLElement) {
 }
 
 export function insertCharacterAtCursorPoint({
+  withoutPressedKey,
   event,
   newCharacter,
-  codeEditorElement,
+  customCaretPosition,
 }: {
+  withoutPressedKey?: boolean;
   event: KeyboardEvent;
   newCharacter: string;
-  codeEditorElement: HTMLElement;
+  customCaretPosition?: number;
 }) {
-  const nextCharacter = getNextCharacter(codeEditorElement);
-  if (nextCharacter && !/[\s()[\]{}]/.test(nextCharacter)) return;
   event.preventDefault();
   const selection = window.getSelection();
   if (!selection || !selection.rangeCount) return;
   const range = selection.getRangeAt(0);
   range.deleteContents();
-  const textNode = document.createTextNode(event.key + newCharacter);
+  const textNode = withoutPressedKey
+    ? document.createTextNode(newCharacter)
+    : document.createTextNode(event.key + newCharacter);
   range.insertNode(textNode);
-  range.setStart(textNode, 1);
+  range.setStart(textNode, customCaretPosition ?? 1);
   range.collapse(true);
 }

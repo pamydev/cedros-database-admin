@@ -2930,20 +2930,19 @@ function getNextCharacter(codeEditor) {
   return range.toString().charAt(0);
 }
 function insertCharacterAtCursorPoint({
+  withoutPressedKey,
   event,
   newCharacter,
-  codeEditorElement
+  customCaretPosition
 }) {
-  const nextCharacter = getNextCharacter(codeEditorElement);
-  if (nextCharacter && !/[\s()[\]{}]/.test(nextCharacter)) return;
   event.preventDefault();
   const selection = window.getSelection();
   if (!selection || !selection.rangeCount) return;
   const range = selection.getRangeAt(0);
   range.deleteContents();
-  const textNode = document.createTextNode(event.key + newCharacter);
+  const textNode = withoutPressedKey ? document.createTextNode(newCharacter) : document.createTextNode(event.key + newCharacter);
   range.insertNode(textNode);
-  range.setStart(textNode, 1);
+  range.setStart(textNode, customCaretPosition ?? 1);
   range.collapse(true);
 }
 
@@ -3437,22 +3436,48 @@ var bracketsPairs = {
   "{": "}",
   '"': '"'
 };
+var nextCharIsABracket = ({
+  codeEditorElement
+}) => {
+  const nextCharacter = getNextCharacter(codeEditorElement);
+  console.log({ nextCharacter });
+  if (!nextCharacter || /[\s()[\]{}]/.test(nextCharacter)) return true;
+  return false;
+};
+var mustAddCloseBracket = ({
+  event,
+  codeEditorElement
+}) => {
+  if (!bracketsPairs[event.key]) return false;
+  if (!nextCharIsABracket({ codeEditorElement })) return false;
+  return true;
+};
 var addSecondBrackets = ({
   event,
   codeEditorElement
 }) => {
-  if (!bracketsPairs[event.key]) return;
+  console.log("inside add second bracket");
+  if (!mustAddCloseBracket({ codeEditorElement, event })) return false;
+  console.log("yahoo");
   const pair = bracketsPairs[event.key];
   insertCharacterAtCursorPoint({
     event,
-    newCharacter: pair,
-    codeEditorElement
+    newCharacter: pair
   });
 };
 var addNewLineWithEnterInsideBrackets = ({
-  event
+  event,
+  codeEditorElement
 }) => {
-  if (event.key !== "Enter") return;
+  if (event.key !== "Enter") return false;
+  if (!nextCharIsABracket({ codeEditorElement })) return false;
+  insertCharacterAtCursorPoint({
+    event,
+    newCharacter: "\n	\n",
+    withoutPressedKey: true,
+    customCaretPosition: 2
+  });
+  return true;
 };
 var formatEntireCodeWithKeyPattern = () => {
 };
@@ -3471,7 +3496,10 @@ var addListeners = ({
       event: e,
       codeEditorElement: document.getElementById(codeEditorContentId)
     });
-    addNewLineWithEnterInsideBrackets({ event: e });
+    addNewLineWithEnterInsideBrackets({
+      event: e,
+      codeEditorElement: document.getElementById(codeEditorContentId)
+    });
     formatEntireCodeWithKeyPattern();
     paintCode();
   });

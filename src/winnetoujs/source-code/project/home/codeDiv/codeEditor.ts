@@ -15,7 +15,10 @@ const addListeners = ({
         event: e,
         codeEditorElement: document.getElementById(codeEditorContentId),
       });
-      formatter.addNewLineWithEnterInsideBrackets({ event: e });
+      formatter.addNewLineWithEnterInsideBrackets({
+        event: e,
+        codeEditorElement: document.getElementById(codeEditorContentId),
+      });
       formatter.formatEntireCodeWithKeyPattern();
       colorizer.paintCode();
     });
