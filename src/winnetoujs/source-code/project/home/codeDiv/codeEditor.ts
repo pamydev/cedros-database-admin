@@ -1,0 +1,26 @@
+import { $codeEditor } from "@common";
+import * as formatter from "./formatter";
+import * as colorizer from "./colorizer";
+
+const addListeners = ({
+  codeEditorContentId,
+}: {
+  codeEditorContentId: string;
+}) => {
+  document
+    .getElementById(codeEditorContentId)
+    .addEventListener("keydown", async (e) => {
+      if (e.repeat) return;
+      formatter.addSecondBrackets();
+      formatter.addNewLineWithEnterInsideBrackets();
+      formatter.formatEntireCodeWithKeyPattern();
+      colorizer.paintCode();
+    });
+};
+
+export const createCodeEditor = ({ output }: { output: string }) => {
+  const codeEditor = new $codeEditor().create(output);
+  const codeEditorContentId = codeEditor.ids.contentEditable;
+  addListeners({ codeEditorContentId });
+  return codeEditorContentId;
+};

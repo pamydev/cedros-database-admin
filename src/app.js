@@ -2518,7 +2518,7 @@ var updateMessageBoxWhenCursorEnterElement = (arg0) => {
   });
 };
 
-// source-code/project/home/codeDiv/codeDiv.ts
+// source-code/project/home/codeDiv/defaultWindow.ts
 var globalZIndex = 1;
 var incrementZIndexToCodeDivBecomeToFrontOnClick = (arg0) => {
   const { codeDivId } = arg0;
@@ -2697,7 +2697,7 @@ var createCodeDivHeader = (arg0) => {
   }).create(nameOfWindowDiv);
   return { right };
 };
-var createCodeDiv = (arg0) => {
+var createDefaultWindow = (arg0) => {
   const { panelOutput, type, title } = arg0;
   const output = new $div({
     class: "PANEL codeDiv",
@@ -2761,7 +2761,7 @@ var formatJSON = (arg0) => {
 // source-code/project/home/mongifyRenderer/mongify.result.ts
 var printMongifyResult = (arg0) => {
   const { panelOutput, result, command } = arg0;
-  const codeDivResponse = createCodeDiv({
+  const codeDivResponse = createDefaultWindow({
     panelOutput,
     title: arg0.command,
     type: "mongify"
@@ -2938,46 +2938,6 @@ var tabIncrement = () => {
   console.log("tabIncrement called ++");
   params.tabCount++;
 };
-var colorizeAndFormat = async (args0) => {
-  const { e, codeEditor } = args0;
-  if ((e == null ? void 0 : e.key) === "{") {
-    tabIncrement();
-  }
-  if ((e == null ? void 0 : e.key) === "}") {
-    tabDecrement();
-    removeTab({ e, codeEditor, str: "}" });
-  }
-  if ((e == null ? void 0 : e.key) === "Tab") {
-    insertTab({ e, codeEditor });
-    return;
-  }
-  if ((e == null ? void 0 : e.key) === "Backspace") {
-    backspacePressed({ e, codeEditor });
-  }
-  if ((e == null ? void 0 : e.key) === "Enter") {
-    insertTab({ e, codeEditor, onPressEnter: true });
-  }
-  if (e) {
-    if (isDeniedKeyPressed(e)) {
-      return;
-    }
-  }
-  if (isAwaiting) return;
-  isAwaiting = true;
-  await new Promise((resolve) => setTimeout(() => resolve(true), 10));
-  isAwaiting = false;
-  if (isSuggestionBoxVisible()) return;
-  const textEl = document.getElementById(codeEditor);
-  const innerText = textEl.innerText;
-  const innerHTML = textEl.innerHTML;
-  let res = stylish.quotes(innerText);
-  res = stylish.db(res);
-  res = res.replace(/\n/g, "<br>");
-  if (res === innerText || res === innerHTML) return;
-  const cursorPosition = saveCursorPosition(textEl);
-  textEl.innerHTML = res;
-  restoreCursorPosition(textEl, cursorPosition);
-};
 var stylish = {
   quotes(text) {
     const regex = /("[^"]+")/g;
@@ -3055,6 +3015,46 @@ var backspacePressed = (args0) => {
   }
 };
 var isDeniedKeyPressed = (e) => e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "Enter" || e.key === "Escape" || e.key === "Shift" || e.key === "Control" || e.key === "Alt" || e.key === "Tab" || e.key === "Meta" || e.key === "CapsLock" || e.key === "NumLock" || e.key === "ScrollLock" || e.key === "Insert" || e.key === "Home" || e.key === "End" || e.key === "PageUp" || e.key === "PageDown" || e.key === "Backspace";
+var colorizeAndFormat = async (args0) => {
+  const { e, codeEditor } = args0;
+  if ((e == null ? void 0 : e.key) === "{") {
+    tabIncrement();
+  }
+  if ((e == null ? void 0 : e.key) === "}") {
+    tabDecrement();
+    removeTab({ e, codeEditor, str: "}" });
+  }
+  if ((e == null ? void 0 : e.key) === "Tab") {
+    insertTab({ e, codeEditor });
+    return;
+  }
+  if ((e == null ? void 0 : e.key) === "Backspace") {
+    backspacePressed({ e, codeEditor });
+  }
+  if ((e == null ? void 0 : e.key) === "Enter") {
+    insertTab({ e, codeEditor, onPressEnter: true });
+  }
+  if (e) {
+    if (isDeniedKeyPressed(e)) {
+      return;
+    }
+  }
+  if (isAwaiting) return;
+  isAwaiting = true;
+  await new Promise((resolve) => setTimeout(() => resolve(true), 10));
+  isAwaiting = false;
+  if (isSuggestionBoxVisible()) return;
+  const textEl = document.getElementById(codeEditor);
+  const innerText = textEl.innerText;
+  const innerHTML = textEl.innerHTML;
+  let res = stylish.quotes(innerText);
+  res = stylish.db(res);
+  res = res.replace(/\n/g, "<br>");
+  if (res === innerText || res === innerHTML) return;
+  const cursorPosition = saveCursorPosition(textEl);
+  textEl.innerHTML = res;
+  restoreCursorPosition(textEl, cursorPosition);
+};
 
 // source-code/project/home/mongifyRenderer/fields.suggestions.ts
 var FieldsSuggestions = class {
@@ -3405,10 +3405,42 @@ var removeSuggestionBox = () => {
   suggestionsIsVisible = false;
 };
 
+// source-code/project/home/codeDiv/formatter.ts
+var addSecondBrackets = () => {
+  console.log("add second brackets called successfully.");
+};
+var addNewLineWithEnterInsideBrackets = () => {
+};
+var formatEntireCodeWithKeyPattern = () => {
+};
+
+// source-code/project/home/codeDiv/colorizer.ts
+var paintCode = () => {
+};
+
+// source-code/project/home/codeDiv/codeEditor.ts
+var addListeners = ({
+  codeEditorContentId
+}) => {
+  document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
+    if (e.repeat) return;
+    addSecondBrackets();
+    addNewLineWithEnterInsideBrackets();
+    formatEntireCodeWithKeyPattern();
+    paintCode();
+  });
+};
+var createCodeEditor = ({ output }) => {
+  const codeEditor = new $codeEditor().create(output);
+  const codeEditorContentId = codeEditor.ids.contentEditable;
+  addListeners({ codeEditorContentId });
+  return codeEditorContentId;
+};
+
 // source-code/project/home/mongifyRenderer/mongify.coder.ts
 var renderMongifyCodeDiv = (arg0) => {
   const { db, panelOutput } = arg0;
-  const codeDivResponse = createCodeDiv({
+  const codeDivResponse = createDefaultWindow({
     panelOutput,
     title: db.database_name,
     type: db.type
@@ -3428,8 +3460,7 @@ var renderMongifyCodeDiv = (arg0) => {
     elementId: refreshSuggestions,
     messageText: "Update suggestions"
   });
-  const codeEditor = new $codeEditor().create(output);
-  const codeEditorContentId = codeEditor.ids.contentEditable;
+  const codeEditorContentId = createCodeEditor({ output });
   document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
     if (e.repeat) return;
     const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
@@ -3454,10 +3485,6 @@ var renderMongifyCodeDiv = (arg0) => {
       output
     });
     if (enterWasPressed) return;
-    colorizeAndFormat({
-      e,
-      codeEditor: codeEditorContentId
-    });
   });
   document.getElementById(codeEditorContentId).addEventListener("keyup", (e) => {
     suggestions({

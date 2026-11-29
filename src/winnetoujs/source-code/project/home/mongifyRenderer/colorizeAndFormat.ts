@@ -17,64 +17,6 @@ const tabIncrement = () => {
   params.tabCount++;
 };
 
-export const colorizeAndFormat = async (args0: {
-  e?: KeyboardEvent;
-  codeEditor: string;
-}) => {
-  const { e, codeEditor: codeEditor } = args0;
-
-  //   console.log("key", e.key);
-
-  if (e?.key === "{") {
-    tabIncrement();
-  }
-
-  if (e?.key === "}") {
-    tabDecrement();
-    removeTab({ e, codeEditor, str: "}" });
-  }
-
-  if (e?.key === "Tab") {
-    insertTab({ e, codeEditor });
-    return;
-  }
-
-  if (e?.key === "Backspace") {
-    backspacePressed({ e, codeEditor });
-  }
-
-  if (e?.key === "Enter") {
-    insertTab({ e, codeEditor, onPressEnter: true });
-  }
-
-  if (e)
-    if (isDeniedKeyPressed(e)) {
-      return;
-    }
-
-  if (isAwaiting) return;
-  isAwaiting = true;
-  await new Promise((resolve) => setTimeout(() => resolve(true), 10));
-  isAwaiting = false;
-
-  if (isSuggestionBoxVisible()) return;
-  const textEl = document.getElementById(codeEditor);
-  const innerText = textEl.innerText;
-  const innerHTML = textEl.innerHTML;
-
-  let res = stylish.quotes(innerText);
-  res = stylish.db(res);
-  res = res.replace(/\n/g, "<br>");
-
-  // console.log(JSON.stringify({ innerText, innerHTML, res }, null, 2));
-
-  if (res === innerText || res === innerHTML) return;
-
-  const cursorPosition = saveCursorPosition(textEl);
-  textEl.innerHTML = res;
-  restoreCursorPosition(textEl, cursorPosition);
-};
-
 const stylish = {
   quotes(text: string) {
     const regex = /("[^"]+")/g;
@@ -220,3 +162,61 @@ const isDeniedKeyPressed = (e: KeyboardEvent) =>
   e.key === "PageUp" ||
   e.key === "PageDown" ||
   e.key === "Backspace";
+
+export const colorizeAndFormat = async (args0: {
+  e?: KeyboardEvent;
+  codeEditor: string;
+}) => {
+  const { e, codeEditor: codeEditor } = args0;
+
+  //   console.log("key", e.key);
+
+  if (e?.key === "{") {
+    tabIncrement();
+  }
+
+  if (e?.key === "}") {
+    tabDecrement();
+    removeTab({ e, codeEditor, str: "}" });
+  }
+
+  if (e?.key === "Tab") {
+    insertTab({ e, codeEditor });
+    return;
+  }
+
+  if (e?.key === "Backspace") {
+    backspacePressed({ e, codeEditor });
+  }
+
+  if (e?.key === "Enter") {
+    insertTab({ e, codeEditor, onPressEnter: true });
+  }
+
+  if (e)
+    if (isDeniedKeyPressed(e)) {
+      return;
+    }
+
+  if (isAwaiting) return;
+  isAwaiting = true;
+  await new Promise((resolve) => setTimeout(() => resolve(true), 10));
+  isAwaiting = false;
+
+  if (isSuggestionBoxVisible()) return;
+  const textEl = document.getElementById(codeEditor);
+  const innerText = textEl.innerText;
+  const innerHTML = textEl.innerHTML;
+
+  let res = stylish.quotes(innerText);
+  res = stylish.db(res);
+  res = res.replace(/\n/g, "<br>");
+
+  // console.log(JSON.stringify({ innerText, innerHTML, res }, null, 2));
+
+  if (res === innerText || res === innerHTML) return;
+
+  const cursorPosition = saveCursorPosition(textEl);
+  textEl.innerHTML = res;
+  restoreCursorPosition(textEl, cursorPosition);
+};

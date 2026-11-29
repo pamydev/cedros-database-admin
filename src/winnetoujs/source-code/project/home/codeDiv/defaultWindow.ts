@@ -242,7 +242,7 @@ const createCodeDivHeader = (arg0: {
   return { right };
 };
 
-export const createCodeDiv = (arg0: {
+export const createDefaultWindow = (arg0: {
   panelOutput: string;
   type: "mongify" | "mongo" | "redis";
   title: string;
@@ -308,5 +308,6 @@ export const createCodeDiv = (arg0: {
       codeEditorContainer: output,
     });
   });
+
   return { output, right: res.right };
 };

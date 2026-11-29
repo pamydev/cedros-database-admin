@@ -1,5 +1,5 @@
 import { IDatabasesColl } from "@projectTypes/contracts";
-import { createCodeDiv } from "../codeDiv/codeDiv";
+import { createDefaultWindow } from "../codeDiv/defaultWindow";
 import { $buttonSecondary, $codeEditor } from "@common";
 import { printMongifyResult } from "./mongify.result";
 import {
@@ -12,6 +12,7 @@ import { createIcon } from "@icons";
 import { RefreshCcw } from "lucide";
 import { updateMessageBoxWhenCursorEnterElement } from "@helpers/messageBox.helper";
 import { W } from "winnetoujs";
+import { createCodeEditor } from "../codeDiv/codeEditor";
 
 export const renderMongifyCodeDiv = (arg0: {
   db: IDatabasesColl;
@@ -19,7 +20,7 @@ export const renderMongifyCodeDiv = (arg0: {
 }) => {
   const { db, panelOutput } = arg0;
 
-  const codeDivResponse = createCodeDiv({
+  const codeDivResponse = createDefaultWindow({
     panelOutput: panelOutput,
     title: db.database_name,
     type: db.type,
@@ -43,15 +44,13 @@ export const renderMongifyCodeDiv = (arg0: {
     messageText: "Update suggestions",
   });
 
-  const codeEditor = new $codeEditor().create(output);
-  const codeEditorContentId = codeEditor.ids.contentEditable;
+  const codeEditorContentId = createCodeEditor({ output });
 
   document
     .getElementById(codeEditorContentId)
     .addEventListener("keydown", async (e) => {
       if (e.repeat) return;
       const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
-
       if (sendShortcut) {
         e.preventDefault();
         const command =
@@ -80,11 +79,6 @@ export const renderMongifyCodeDiv = (arg0: {
       // to not add tab when user clicks
       // enter to select a suggestion
       if (enterWasPressed) return;
-
-      colorizeAndFormat({
-        e,
-        codeEditor: codeEditorContentId,
-      });
     });
 
   document

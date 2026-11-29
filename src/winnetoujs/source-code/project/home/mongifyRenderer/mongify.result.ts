@@ -1,5 +1,5 @@
 import { formatJSON } from "@helpers/json.helper";
-import { createCodeDiv } from "../codeDiv/codeDiv";
+import { createDefaultWindow } from "../codeDiv/defaultWindow";
 import { $div, $option, $select, $table, $td, $th, $tr } from "@common";
 import { W } from "winnetoujs";
 
@@ -9,7 +9,7 @@ export const printMongifyResult = (arg0: {
   command: string;
 }) => {
   const { panelOutput, result, command } = arg0;
-  const codeDivResponse = createCodeDiv({
+  const codeDivResponse = createDefaultWindow({
     panelOutput: panelOutput,
     title: arg0.command,
     type: "mongify",
