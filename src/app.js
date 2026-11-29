@@ -2921,10 +2921,21 @@ var setCursorPositionInEndOfLine = (textEl) => {
   selection == null ? void 0 : selection.addRange(range);
   textEl.focus();
 };
+function getNextCharacter(codeEditor) {
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return "";
+  const range = selection.getRangeAt(0).cloneRange();
+  range.collapse(false);
+  range.setEnd(codeEditor, codeEditor.childNodes.length);
+  return range.toString().charAt(0);
+}
 function insertCharacterAtCursorPoint({
   event,
-  newCharacter
+  newCharacter,
+  codeEditorElement
 }) {
+  const nextCharacter = getNextCharacter(codeEditorElement);
+  if (nextCharacter && !/[\s()[\]{}]/.test(nextCharacter)) return;
   event.preventDefault();
   const selection = window.getSelection();
   if (!selection || !selection.rangeCount) return;
@@ -3423,18 +3434,25 @@ var removeSuggestionBox = () => {
 var bracketsPairs = {
   "[": "]",
   "(": ")",
-  "{": "}"
+  "{": "}",
+  '"': '"'
 };
-var IsKeyABracket = (key) => bracketsPairs[key];
-var addSecondBrackets = ({ event }) => {
-  if (!IsKeyABracket(event.key)) return;
+var addSecondBrackets = ({
+  event,
+  codeEditorElement
+}) => {
+  if (!bracketsPairs[event.key]) return;
   const pair = bracketsPairs[event.key];
   insertCharacterAtCursorPoint({
     event,
-    newCharacter: pair
+    newCharacter: pair,
+    codeEditorElement
   });
 };
-var addNewLineWithEnterInsideBrackets = () => {
+var addNewLineWithEnterInsideBrackets = ({
+  event
+}) => {
+  if (event.key !== "Enter") return;
 };
 var formatEntireCodeWithKeyPattern = () => {
 };
@@ -3450,9 +3468,10 @@ var addListeners = ({
   document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
     if (e.repeat) return;
     addSecondBrackets({
-      event: e
+      event: e,
+      codeEditorElement: document.getElementById(codeEditorContentId)
     });
-    addNewLineWithEnterInsideBrackets();
+    addNewLineWithEnterInsideBrackets({ event: e });
     formatEntireCodeWithKeyPattern();
     paintCode();
   });

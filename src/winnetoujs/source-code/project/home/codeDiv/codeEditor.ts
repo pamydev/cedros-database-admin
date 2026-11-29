@@ -13,8 +13,9 @@ const addListeners = ({
       if (e.repeat) return;
       formatter.addSecondBrackets({
         event: e,
+        codeEditorElement: document.getElementById(codeEditorContentId),
       });
-      formatter.addNewLineWithEnterInsideBrackets();
+      formatter.addNewLineWithEnterInsideBrackets({ event: e });
       formatter.formatEntireCodeWithKeyPattern();
       colorizer.paintCode();
     });

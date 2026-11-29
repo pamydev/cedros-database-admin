@@ -92,13 +92,26 @@ export const setCursorPositionInEndOfLine = (textEl: HTMLElement) => {
   textEl.focus();
 };
 
+function getNextCharacter(codeEditor: HTMLElement) {
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return "";
+  const range = selection.getRangeAt(0).cloneRange();
+  range.collapse(false);
+  range.setEnd(codeEditor, codeEditor.childNodes.length);
+  return range.toString().charAt(0);
+}
+
 export function insertCharacterAtCursorPoint({
   event,
   newCharacter,
+  codeEditorElement,
 }: {
   event: KeyboardEvent;
   newCharacter: string;
+  codeEditorElement: HTMLElement;
 }) {
+  const nextCharacter = getNextCharacter(codeEditorElement);
+  if (nextCharacter && !/[\s()[\]{}]/.test(nextCharacter)) return;
   event.preventDefault();
   const selection = window.getSelection();
   if (!selection || !selection.rangeCount) return;
