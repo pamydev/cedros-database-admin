@@ -11,7 +11,9 @@ const addListeners = ({
     .getElementById(codeEditorContentId)
     .addEventListener("keydown", async (e) => {
       if (e.repeat) return;
-      formatter.addSecondBrackets();
+      formatter.addSecondBrackets({
+        event: e,
+      });
       formatter.addNewLineWithEnterInsideBrackets();
       formatter.formatEntireCodeWithKeyPattern();
       colorizer.paintCode();

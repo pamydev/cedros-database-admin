@@ -6,7 +6,7 @@ import {
   restoreCursorPosition,
   saveCursorPosition,
   setCursorPositionInEndOfLine,
-} from "./cursor";
+} from "../codeDiv/cursor";
 import { colorizeAndFormat } from "./colorizeAndFormat";
 import { params } from "./params";
 import { fieldsSuggestionsModel } from "./fields.suggestions";

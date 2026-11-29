@@ -2,7 +2,7 @@ import {
   restoreCursorPosition,
   saveCursorPosition,
   setCursorPositionInEndOfLine,
-} from "./cursor";
+} from "../codeDiv/cursor";
 
 let isAwaiting = false;
 import { params } from "./params";

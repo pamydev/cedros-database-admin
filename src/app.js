@@ -2858,7 +2858,7 @@ var mongify = {
   ]
 };
 
-// source-code/project/home/mongifyRenderer/cursor.ts
+// source-code/project/home/codeDiv/cursor.ts
 var saveCursorPosition = (textEl) => {
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) {
@@ -2921,6 +2921,20 @@ var setCursorPositionInEndOfLine = (textEl) => {
   selection == null ? void 0 : selection.addRange(range);
   textEl.focus();
 };
+function insertCharacterAtCursorPoint({
+  event,
+  newCharacter
+}) {
+  event.preventDefault();
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return;
+  const range = selection.getRangeAt(0);
+  range.deleteContents();
+  const textNode = document.createTextNode(event.key + newCharacter);
+  range.insertNode(textNode);
+  range.setStart(textNode, 1);
+  range.collapse(true);
+}
 
 // source-code/project/home/mongifyRenderer/params.ts
 var Params = class {
@@ -3406,8 +3420,19 @@ var removeSuggestionBox = () => {
 };
 
 // source-code/project/home/codeDiv/formatter.ts
-var addSecondBrackets = () => {
-  console.log("add second brackets called successfully.");
+var bracketsPairs = {
+  "[": "]",
+  "(": ")",
+  "{": "}"
+};
+var IsKeyABracket = (key) => bracketsPairs[key];
+var addSecondBrackets = ({ event }) => {
+  if (!IsKeyABracket(event.key)) return;
+  const pair = bracketsPairs[event.key];
+  insertCharacterAtCursorPoint({
+    event,
+    newCharacter: pair
+  });
 };
 var addNewLineWithEnterInsideBrackets = () => {
 };
@@ -3424,7 +3449,9 @@ var addListeners = ({
 }) => {
   document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
     if (e.repeat) return;
-    addSecondBrackets();
+    addSecondBrackets({
+      event: e
+    });
     addNewLineWithEnterInsideBrackets();
     formatEntireCodeWithKeyPattern();
     paintCode();

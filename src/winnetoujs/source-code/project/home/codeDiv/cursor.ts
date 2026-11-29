@@ -91,3 +91,21 @@ export const setCursorPositionInEndOfLine = (textEl: HTMLElement) => {
   selection?.addRange(range);
   textEl.focus();
 };
+
+export function insertCharacterAtCursorPoint({
+  event,
+  newCharacter,
+}: {
+  event: KeyboardEvent;
+  newCharacter: string;
+}) {
+  event.preventDefault();
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return;
+  const range = selection.getRangeAt(0);
+  range.deleteContents();
+  const textNode = document.createTextNode(event.key + newCharacter);
+  range.insertNode(textNode);
+  range.setStart(textNode, 1);
+  range.collapse(true);
+}
