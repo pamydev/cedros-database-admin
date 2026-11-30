@@ -9,7 +9,11 @@ const mustAddCloseBracket = ({
   codeEditorElement: HTMLElement;
 }) => {
   if (!formatterHelper.bracketsPairs[event.key]) return false;
-  if (!formatterHelper.nextCharIsABracket({ codeEditorElement })) return false;
+  // because it must not add a pair bracket if next
+  // chat is a letter or number, like
+  // function(->{test)
+  if (!formatterHelper.nextCharIsABracketOrSpace({ codeEditorElement }))
+    return false;
   return true;
 };
 // ==================================
@@ -22,7 +26,6 @@ export const addSecondBrackets = ({
 }) => {
   console.log("inside add second bracket");
   if (!mustAddCloseBracket({ codeEditorElement, event })) return false;
-  console.log("yahoo");
   const pair = formatterHelper.bracketsPairs[event.key];
   cursor.insertCharacterAtCursorPoint({
     event: event,

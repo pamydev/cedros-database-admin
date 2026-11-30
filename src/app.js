@@ -3442,9 +3442,16 @@ var nextCharIsABracket = ({
   codeEditorElement
 }) => {
   const nextCharacter = getNextCharacter(codeEditorElement);
-  console.log({ nextCharacter });
-  if (/[()[\]{}]/.test(nextCharacter)) return true;
-  return false;
+  const result = /[()[\]{}]/.test(nextCharacter);
+  return result;
+};
+var nextCharIsABracketOrSpace = ({
+  codeEditorElement
+}) => {
+  const nextCharacter = getNextCharacter(codeEditorElement);
+  const result = /[\s()[\]{}]/.test(nextCharacter);
+  if (!nextCharacter) return true;
+  return result;
 };
 
 // source-code/project/home/codeDiv/formatter/addNewLineWithEnterInsideBracket.ts
@@ -3472,7 +3479,8 @@ var mustAddCloseBracket = ({
   codeEditorElement
 }) => {
   if (!bracketsPairs[event.key]) return false;
-  if (!nextCharIsABracket({ codeEditorElement })) return false;
+  if (!nextCharIsABracketOrSpace({ codeEditorElement }))
+    return false;
   return true;
 };
 var addSecondBrackets = ({
@@ -3481,7 +3489,6 @@ var addSecondBrackets = ({
 }) => {
   console.log("inside add second bracket");
   if (!mustAddCloseBracket({ codeEditorElement, event })) return false;
-  console.log("yahoo");
   const pair = bracketsPairs[event.key];
   insertCharacterAtCursorPoint({
     event,
