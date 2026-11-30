@@ -3429,21 +3429,44 @@ var removeSuggestionBox = () => {
   suggestionsIsVisible = false;
 };
 
-// source-code/project/home/codeDiv/formatter.ts
+// source-code/project/home/codeDiv/formatter/formatter.helper.ts
 var bracketsPairs = {
   "[": "]",
   "(": ")",
   "{": "}",
   '"': '"'
 };
+var openBrackets = ["{", "["];
+var closeBrackets = ["}", "]"];
 var nextCharIsABracket = ({
   codeEditorElement
 }) => {
   const nextCharacter = getNextCharacter(codeEditorElement);
   console.log({ nextCharacter });
-  if (!nextCharacter || /[\s()[\]{}]/.test(nextCharacter)) return true;
+  if (/[()[\]{}]/.test(nextCharacter)) return true;
   return false;
 };
+
+// source-code/project/home/codeDiv/formatter/addNewLineWithEnterInsideBracket.ts
+var countTabForEnter = 0;
+var addNewLineWithEnterInsideBrackets = ({
+  event,
+  codeEditorElement
+}) => {
+  if (event.key !== "Enter") return false;
+  if (!nextCharIsABracket({ codeEditorElement })) return false;
+  countTabForEnter++;
+  const newChar = "\n" + "	".repeat(countTabForEnter) + "\n" + "	".repeat(countTabForEnter - 1);
+  insertCharacterAtCursorPoint({
+    event,
+    newCharacter: newChar,
+    withoutPressedKey: true,
+    customCaretPosition: countTabForEnter + 1
+  });
+  return true;
+};
+
+// source-code/project/home/codeDiv/formatter/addSecondBracket.ts
 var mustAddCloseBracket = ({
   event,
   codeEditorElement
@@ -3465,20 +3488,8 @@ var addSecondBrackets = ({
     newCharacter: pair
   });
 };
-var addNewLineWithEnterInsideBrackets = ({
-  event,
-  codeEditorElement
-}) => {
-  if (event.key !== "Enter") return false;
-  if (!nextCharIsABracket({ codeEditorElement })) return false;
-  insertCharacterAtCursorPoint({
-    event,
-    newCharacter: "\n	\n",
-    withoutPressedKey: true,
-    customCaretPosition: 2
-  });
-  return true;
-};
+
+// source-code/project/home/codeDiv/formatter/formatEntireCode.ts
 function getTextMetaData({ codeEditor }) {
   const el = document.getElementById(codeEditor);
   const text = el.innerText;
@@ -3487,8 +3498,6 @@ function getTextMetaData({ codeEditor }) {
   const textSize = normalizedText.length;
   return { normalizedText, textSize };
 }
-var openBrackets = ["{", "["];
-var closeBrackets = ["}", "]"];
 function digestOpenBracket({
   bracket,
   countTab
