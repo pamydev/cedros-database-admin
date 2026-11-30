@@ -3479,7 +3479,75 @@ var addNewLineWithEnterInsideBrackets = ({
   });
   return true;
 };
-var formatEntireCodeWithKeyPattern = () => {
+function getTextMetaData({ codeEditor }) {
+  const el = document.getElementById(codeEditor);
+  const text = el.innerText;
+  const removeRegex = /\n|\t/gi;
+  const normalizedText = text.replace(removeRegex, "");
+  const textSize = normalizedText.length;
+  return { normalizedText, textSize };
+}
+var openBrackets = ["{", "["];
+var closeBrackets = ["}", "]"];
+function digestOpenBracket({
+  bracket,
+  countTab
+}) {
+  return bracket + "\n" + "	".repeat(countTab);
+}
+function digestCloseBracket({
+  bracket,
+  countTab
+}) {
+  return "\n" + "	".repeat(countTab) + bracket;
+}
+function iterateTextToReplaceChars({
+  textSize,
+  normalizedText,
+  codeEditor,
+  countTab,
+  finalResult
+}) {
+  const el = document.getElementById(codeEditor);
+  for (let i = 0; i < textSize; i++) {
+    const char = normalizedText[i];
+    let charsToAddToFinalResult = char;
+    if (openBrackets.includes(char)) {
+      countTab++;
+      charsToAddToFinalResult = digestOpenBracket({ bracket: char, countTab });
+    }
+    if (closeBrackets.includes(char)) {
+      countTab--;
+      charsToAddToFinalResult = digestCloseBracket({
+        bracket: char,
+        countTab
+      });
+    }
+    finalResult += charsToAddToFinalResult;
+  }
+  el.innerText = finalResult;
+  return true;
+}
+function formatEntireCode({ codeEditor }) {
+  const { normalizedText, textSize } = getTextMetaData({ codeEditor });
+  let finalResult = "";
+  let countTab = 0;
+  iterateTextToReplaceChars({
+    codeEditor,
+    countTab,
+    finalResult,
+    normalizedText,
+    textSize
+  });
+  return true;
+}
+var formatEntireCodeWithKeyPattern = ({
+  event,
+  codeEditor
+}) => {
+  const formatShortcut = event.key.toLocaleLowerCase() === "f" && (event.metaKey || event.ctrlKey) && event.shiftKey;
+  if (!formatShortcut) return false;
+  formatEntireCode({ codeEditor });
 };
 
 // source-code/project/home/codeDiv/colorizer.ts
@@ -3500,7 +3568,10 @@ var addListeners = ({
       event: e,
       codeEditorElement: document.getElementById(codeEditorContentId)
     });
-    formatEntireCodeWithKeyPattern();
+    formatEntireCodeWithKeyPattern({
+      event: e,
+      codeEditor: codeEditorContentId
+    });
     paintCode();
   });
 };

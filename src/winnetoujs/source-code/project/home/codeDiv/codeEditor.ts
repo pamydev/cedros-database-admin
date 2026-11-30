@@ -19,7 +19,10 @@ const addListeners = ({
         event: e,
         codeEditorElement: document.getElementById(codeEditorContentId),
       });
-      formatter.formatEntireCodeWithKeyPattern();
+      formatter.formatEntireCodeWithKeyPattern({
+        event: e,
+        codeEditor: codeEditorContentId,
+      });
       colorizer.paintCode();
     });
 };
