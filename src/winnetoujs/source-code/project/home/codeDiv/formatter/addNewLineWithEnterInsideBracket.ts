@@ -1,6 +1,27 @@
 import * as formatterHelper from "./formatter.helper";
 import * as cursor from "../cursor";
-let countTabForEnter = 0;
+
+const countHowManyTabsMustToAdd = ({
+  codeEditorElement,
+}: {
+  codeEditorElement: HTMLElement;
+}): number => {
+  const beforeText = formatterHelper.getAllTextBeforeCursor({
+    codeEditorElement,
+  });
+  const textLength = beforeText.length;
+  let tabCounter = 0;
+  for (let i = 0; i < textLength; i++) {
+    const char = beforeText[i];
+    if (formatterHelper.openBrackets.includes(char)) {
+      tabCounter++;
+    }
+    if (formatterHelper.closeBrackets.includes(char)) {
+      tabCounter--;
+    }
+  }
+  return tabCounter;
+};
 // ==========================
 export const addNewLineWithEnterInsideBrackets = ({
   event,
@@ -10,8 +31,9 @@ export const addNewLineWithEnterInsideBrackets = ({
   codeEditorElement: HTMLElement;
 }) => {
   if (event.key !== "Enter") return false;
-  if (!formatterHelper.nextCharIsABracket({ codeEditorElement })) return false;
-  countTabForEnter++;
+
+  const countTabForEnter = countHowManyTabsMustToAdd({ codeEditorElement });
+
   const newChar =
     "\n" +
     "\t".repeat(countTabForEnter) +

@@ -3438,13 +3438,6 @@ var bracketsPairs = {
 };
 var openBrackets = ["{", "["];
 var closeBrackets = ["}", "]"];
-var nextCharIsABracket = ({
-  codeEditorElement
-}) => {
-  const nextCharacter = getNextCharacter(codeEditorElement);
-  const result = /[()[\]{}]/.test(nextCharacter);
-  return result;
-};
 var nextCharIsABracketOrSpace = ({
   codeEditorElement
 }) => {
@@ -3453,16 +3446,76 @@ var nextCharIsABracketOrSpace = ({
   if (!nextCharacter) return true;
   return result;
 };
+var eraseCharAfterCursor = ({
+  codeEditorElement
+}) => {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0) return;
+  const currentRange = selection.getRangeAt(0);
+  if (codeEditorElement && !codeEditorElement.contains(currentRange.endContainer)) {
+    return;
+  }
+  const range = currentRange.cloneRange();
+  range.collapse(false);
+  const root = codeEditorElement ?? (range.startContainer.nodeType === Node.ELEMENT_NODE ? range.startContainer : range.startContainer.parentElement) ?? document.body;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node = walker.nextNode();
+  while (node) {
+    if (node.length > 0 && range.comparePoint(node, node.length) > 0) {
+      const startOffset = range.startContainer === node ? range.startOffset : 0;
+      const deleteRange = document.createRange();
+      deleteRange.setStart(node, startOffset);
+      deleteRange.setEnd(node, startOffset + 1);
+      deleteRange.deleteContents();
+      selection.removeAllRanges();
+      selection.addRange(deleteRange);
+      return;
+    }
+    node = walker.nextNode();
+  }
+};
+var getAllTextBeforeCursor = ({
+  codeEditorElement
+}) => {
+  if (!codeEditorElement) return "";
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0) return "";
+  const currentRange = selection.getRangeAt(0);
+  if (!codeEditorElement.contains(currentRange.startContainer)) {
+    return "";
+  }
+  const range = document.createRange();
+  range.selectNodeContents(codeEditorElement);
+  range.setEnd(currentRange.startContainer, currentRange.startOffset);
+  return range.toString();
+};
 
 // source-code/project/home/codeDiv/formatter/addNewLineWithEnterInsideBracket.ts
-var countTabForEnter = 0;
+var countHowManyTabsMustToAdd = ({
+  codeEditorElement
+}) => {
+  const beforeText = getAllTextBeforeCursor({
+    codeEditorElement
+  });
+  const textLength = beforeText.length;
+  let tabCounter = 0;
+  for (let i = 0; i < textLength; i++) {
+    const char = beforeText[i];
+    if (openBrackets.includes(char)) {
+      tabCounter++;
+    }
+    if (closeBrackets.includes(char)) {
+      tabCounter--;
+    }
+  }
+  return tabCounter;
+};
 var addNewLineWithEnterInsideBrackets = ({
   event,
   codeEditorElement
 }) => {
   if (event.key !== "Enter") return false;
-  if (!nextCharIsABracket({ codeEditorElement })) return false;
-  countTabForEnter++;
+  const countTabForEnter = countHowManyTabsMustToAdd({ codeEditorElement });
   const newChar = "\n" + "	".repeat(countTabForEnter) + "\n" + "	".repeat(countTabForEnter - 1);
   insertCharacterAtCursorPoint({
     event,
@@ -3483,11 +3536,22 @@ var mustAddCloseBracket = ({
     return false;
   return true;
 };
+function mustEraseDuplicatedClosingBracket({
+  codeEditorElement,
+  event
+}) {
+  if (!Object.values(bracketsPairs).includes(event.key))
+    return false;
+  const nextChar = getNextCharacter(codeEditorElement);
+  if (nextChar !== event.key) return false;
+  eraseCharAfterCursor({ codeEditorElement });
+  return true;
+}
 var addSecondBrackets = ({
   event,
   codeEditorElement
 }) => {
-  console.log("inside add second bracket");
+  mustEraseDuplicatedClosingBracket({ codeEditorElement, event });
   if (!mustAddCloseBracket({ codeEditorElement, event })) return false;
   const pair = bracketsPairs[event.key];
   insertCharacterAtCursorPoint({

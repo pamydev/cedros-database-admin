@@ -16,6 +16,26 @@ const mustAddCloseBracket = ({
     return false;
   return true;
 };
+
+function mustEraseDuplicatedClosingBracket({
+  codeEditorElement,
+  event,
+}: {
+  codeEditorElement: HTMLElement;
+  event: KeyboardEvent;
+}) {
+  if (!Object.values(formatterHelper.bracketsPairs).includes(event.key))
+    return false;
+
+  const nextChar = cursor.getNextCharacter(codeEditorElement);
+
+  if (nextChar !== event.key) return false;
+
+  formatterHelper.eraseCharAfterCursor({ codeEditorElement });
+
+  return true;
+}
+
 // ==================================
 export const addSecondBrackets = ({
   event,
@@ -24,7 +44,7 @@ export const addSecondBrackets = ({
   event: KeyboardEvent;
   codeEditorElement: HTMLElement;
 }) => {
-  console.log("inside add second bracket");
+  mustEraseDuplicatedClosingBracket({ codeEditorElement, event });
   if (!mustAddCloseBracket({ codeEditorElement, event })) return false;
   const pair = formatterHelper.bracketsPairs[event.key];
   cursor.insertCharacterAtCursorPoint({
