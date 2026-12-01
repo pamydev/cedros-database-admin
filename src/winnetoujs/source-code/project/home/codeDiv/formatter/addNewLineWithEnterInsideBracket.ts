@@ -33,12 +33,18 @@ export const addNewLineWithEnterInsideBrackets = ({
   if (event.key !== "Enter") return false;
 
   const countTabForEnter = countHowManyTabsMustToAdd({ codeEditorElement });
+  const nextCharIsABracket = formatterHelper.nextCharIsABracket({
+    codeEditorElement,
+  });
 
-  const newChar =
-    "\n" +
-    "\t".repeat(countTabForEnter) +
-    "\n" +
-    "\t".repeat(countTabForEnter - 1);
+  let newChar = "\n" + "\t".repeat(countTabForEnter);
+  if (nextCharIsABracket) {
+    newChar =
+      "\n" +
+      "\t".repeat(countTabForEnter) +
+      "\n" +
+      "\t".repeat(countTabForEnter - 1);
+  }
   cursor.insertCharacterAtCursorPoint({
     event,
     newCharacter: newChar,

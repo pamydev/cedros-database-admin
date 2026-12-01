@@ -3438,6 +3438,13 @@ var bracketsPairs = {
 };
 var openBrackets = ["{", "["];
 var closeBrackets = ["}", "]"];
+var nextCharIsABracket = ({
+  codeEditorElement
+}) => {
+  const nextCharacter = getNextCharacter(codeEditorElement);
+  const result = /[()[\]{}]/.test(nextCharacter);
+  return result;
+};
 var nextCharIsABracketOrSpace = ({
   codeEditorElement
 }) => {
@@ -3516,7 +3523,13 @@ var addNewLineWithEnterInsideBrackets = ({
 }) => {
   if (event.key !== "Enter") return false;
   const countTabForEnter = countHowManyTabsMustToAdd({ codeEditorElement });
-  const newChar = "\n" + "	".repeat(countTabForEnter) + "\n" + "	".repeat(countTabForEnter - 1);
+  const nextCharIsABracket2 = nextCharIsABracket({
+    codeEditorElement
+  });
+  let newChar = "\n" + "	".repeat(countTabForEnter);
+  if (nextCharIsABracket2) {
+    newChar = "\n" + "	".repeat(countTabForEnter) + "\n" + "	".repeat(countTabForEnter - 1);
+  }
   insertCharacterAtCursorPoint({
     event,
     newCharacter: newChar,
