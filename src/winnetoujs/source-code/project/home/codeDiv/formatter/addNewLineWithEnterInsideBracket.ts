@@ -31,6 +31,7 @@ export const addNewLineWithEnterInsideBrackets = ({
   codeEditorElement: HTMLElement;
 }) => {
   if (event.key !== "Enter") return false;
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) return false;
 
   const countTabForEnter = countHowManyTabsMustToAdd({ codeEditorElement });
   const nextCharIsABracket = formatterHelper.nextCharIsABracket({

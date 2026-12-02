@@ -9,7 +9,7 @@ function getTextMetaData({ codeEditor }: { codeEditor: string }) {
   return { normalizedText, textSize };
 }
 
-function digestOpenBracket({
+function addNewlineAndTabToOpenBracket({
   bracket,
   countTab,
 }: {
@@ -19,7 +19,7 @@ function digestOpenBracket({
   return bracket + "\n" + "\t".repeat(countTab);
 }
 
-function digestCloseBracket({
+function addNewlineAndTabToCloseBracket({
   bracket,
   countTab,
 }: {
@@ -37,20 +37,31 @@ function iterateTextToReplaceChars({
   finalResult,
 }): boolean {
   const el = document.getElementById(codeEditor);
+  const otherChars = [";", "\n", ","];
   for (let i = 0; i < textSize; i++) {
     const char = normalizedText[i];
     let charsToAddToFinalResult = char;
-    if (formatterHelper.openBrackets.includes(char)) {
-      countTab++;
-      charsToAddToFinalResult = digestOpenBracket({ bracket: char, countTab });
-    }
-    if (formatterHelper.closeBrackets.includes(char)) {
-      countTab--;
-      charsToAddToFinalResult = digestCloseBracket({
+    if (
+      formatterHelper.openBrackets.includes(char) ||
+      otherChars.includes(char)
+    ) {
+      !otherChars.includes(char) && countTab++;
+      console.log({ char, countTab });
+      charsToAddToFinalResult = addNewlineAndTabToOpenBracket({
         bracket: char,
         countTab,
       });
     }
+    if (formatterHelper.closeBrackets.includes(char)) {
+      countTab--;
+      countTab < 0 && (countTab = 0);
+      console.log({ char, countTab });
+      charsToAddToFinalResult = addNewlineAndTabToCloseBracket({
+        bracket: char,
+        countTab,
+      });
+    }
+
     finalResult += charsToAddToFinalResult;
   }
   el.innerText = finalResult;
