@@ -2,13 +2,7 @@ import { mongify } from "./mongify.suggestions";
 import { createIcon } from "@icons";
 import { $div } from "@common";
 import { Box, CornerDownLeft } from "lucide";
-import {
-  restoreCursorPosition,
-  saveCursorPosition,
-  setCursorPositionInEndOfLine,
-} from "../codeDiv/cursor";
-import { colorizeAndFormat } from "./colorizeAndFormat";
-import { params } from "./params";
+import { setCursorPositionInEndOfLine } from "../codeDiv/cursor";
 import { fieldsSuggestionsModel } from "./fields.suggestions";
 
 const getCursorPosition = () => {
@@ -231,7 +225,6 @@ export const suggestionSelect = (args0: {
 
     setCursorPositionInEndOfLine(editor);
     removeSuggestionBox();
-    colorizeAndFormat({ codeEditor: args0.codeEditor });
     return enterPressed;
   }
 };

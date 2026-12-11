@@ -1,0 +1,50 @@
+.code-editor {
+  .token {
+    &.comment,
+    &.prolog,
+    &.doctype,
+    &.cdata {
+      color: var(--mac-secondary-text);
+      font-style: italic;
+    }
+
+    &.punctuation {
+      color: var(--mac-secondary-text);
+    }
+
+    &.keyword,
+    &.atrule {
+      color: color-mix(in srgb, var(--mac-blue) 55%, var(--code-editor-red));
+    }
+
+    &.string,
+    &.char,
+    &.attr-value {
+      color: var(--code-editor-green);
+    }
+
+    &.number,
+    &.boolean,
+    &.constant {
+      color: var(--code-editor-red);
+    }
+
+    &.function,
+    &.class-name,
+    &.builtin {
+      color: color-mix(in srgb, var(--mac-blue) 70%, var(--mac-text));
+    }
+
+    &.operator,
+    &.property,
+    &.parameter {
+      color: var(--mac-text);
+    }
+
+    &.regex,
+    &.symbol,
+    &.important {
+      color: color-mix(in srgb, var(--code-editor-red) 70%, var(--mac-text));
+    }
+  }
+}

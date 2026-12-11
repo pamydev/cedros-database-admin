@@ -310,6 +310,32 @@
   padding-bottom: 4px;
 }
 
+.code-editor .token.comment, .code-editor .token.prolog, .code-editor .token.doctype, .code-editor .token.cdata {
+  color: var(--mac-secondary-text);
+  font-style: italic;
+}
+.code-editor .token.punctuation {
+  color: var(--mac-secondary-text);
+}
+.code-editor .token.keyword, .code-editor .token.atrule {
+  color: color-mix(in srgb, var(--mac-blue) 55%, var(--code-editor-red));
+}
+.code-editor .token.string, .code-editor .token.char, .code-editor .token.attr-value {
+  color: var(--code-editor-green);
+}
+.code-editor .token.number, .code-editor .token.boolean, .code-editor .token.constant {
+  color: var(--code-editor-red);
+}
+.code-editor .token.function, .code-editor .token.class-name, .code-editor .token.builtin {
+  color: color-mix(in srgb, var(--mac-blue) 70%, var(--mac-text));
+}
+.code-editor .token.operator, .code-editor .token.property, .code-editor .token.parameter {
+  color: var(--mac-text);
+}
+.code-editor .token.regex, .code-editor .token.symbol, .code-editor .token.important {
+  color: color-mix(in srgb, var(--code-editor-red) 70%, var(--mac-text));
+}
+
 .FLEX-TRANSPARENT {
   display: flex;
   flex-direction: row;

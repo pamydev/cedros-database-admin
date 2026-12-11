@@ -2,6 +2,7 @@ import * as cursor from "../cursor";
 import * as prettier from "prettier";
 import * as prettierPluginBabel from "prettier/plugins/babel";
 import * as prettierPluginEstree from "prettier/plugins/estree";
+import * as colorizer from "../colorizer/colorizer";
 
 // ==========================
 export const formatEntireCodeWithKeyPattern = async ({
@@ -25,5 +26,6 @@ export const formatEntireCodeWithKeyPattern = async ({
   });
   document.getElementById(codeEditor).innerText = formatterCode;
   cursor.restoreCursorPosition(document.getElementById(codeEditor), position);
+  colorizer.paintCode({ codeEditor });
   return true;
 };

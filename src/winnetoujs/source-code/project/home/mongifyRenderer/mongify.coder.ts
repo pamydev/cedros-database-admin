@@ -7,7 +7,6 @@ import {
   suggestionSelect,
   wipeCollectionsList,
 } from "./suggestions";
-import { colorizeAndFormat } from "./colorizeAndFormat";
 import { createIcon } from "@icons";
 import { RefreshCcw } from "lucide";
 import { updateMessageBoxWhenCursorEnterElement } from "@helpers/messageBox.helper";

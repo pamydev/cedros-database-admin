@@ -12,6 +12,7 @@
   "license": "ISC",
   "dependencies": {
     "prettier": "^3.10.2",
+    "prismjs": "^1.30.0",
     "winnetoujs": "^3.1.18"
   }
 }

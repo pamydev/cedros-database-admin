@@ -1,6 +1,6 @@
 import { $codeEditor } from "@common";
 import * as formatter from "./formatter/formatter";
-import * as colorizer from "./colorizer";
+import * as colorizer from "./colorizer/colorizer";
 
 const addListeners = ({
   codeEditorContentId,
@@ -23,7 +23,9 @@ const addListeners = ({
         event: e,
         codeEditor: codeEditorContentId,
       });
-      colorizer.paintCode();
+      colorizer.paintCode({
+        codeEditor: codeEditorContentId,
+      });
     });
 };
 
