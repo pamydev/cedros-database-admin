@@ -3371,14 +3371,14 @@ var LeftMenu = class {
     }).create(output, { clear: true });
     new $menuItem(
       {
-        ariaLabel: "Home",
+        ariaLabel: "Workspace",
         icon: createIcon(FolderKanban, { color: "grey" }),
-        label: "Home",
-        onclick: W.fx((self2) => {
-          appRouter.methods.project_home.go(_id);
-        }, "this")
+        label: "Workspace",
+        onclick: W.fx(() => {
+          appRouter.methods.workspace.go(_id);
+        })
       },
-      { identifier: "home" }
+      { identifier: "workspace" }
     ).create(output);
     new $menuItem(
       {
@@ -3613,7 +3613,7 @@ var SelectProjectScreen = class extends Screen {
       chevronRight: true,
       imageURL: imgURL,
       onclick: W.fx(() => {
-        appRouter.methods.project_home.go(project.projectId);
+        appRouter.methods.workspace.go(project.projectId);
       }),
       output
     });
@@ -3997,7 +3997,7 @@ var updateMessageBoxWhenCursorEnterElement = (arg0) => {
   });
 };
 
-// source-code/project/home/defaultWindow/defaultWindow.ts
+// source-code/project/workspace/defaultWindow/defaultWindow.ts
 var globalZIndex = 1;
 var incrementZIndexToCodeDivBecomeToFrontOnClick = (arg0) => {
   const { codeDivId } = arg0;
@@ -4237,7 +4237,7 @@ var formatJSON = (arg0) => {
   return JSON.stringify(content, null, 2).replace(/\n/g, "<br>").replace(/ /g, "&nbsp;").replace(/\t/g, "&nbsp;&nbsp;&nbsp;&nbsp;").replace(/(".*?")/g, '<span class="json-key">$1</span>');
 };
 
-// source-code/project/home/mongifyRenderer/mongify.result.ts
+// source-code/project/workspace/mongifyRenderer/mongify.result.ts
 var printMongifyResult = (arg0) => {
   const { panelOutput, result, command } = arg0;
   const codeDivResponse = createDefaultWindow({
@@ -4319,7 +4319,7 @@ var printMongifyResult = (arg0) => {
   printJson();
 };
 
-// source-code/project/home/mongifyRenderer/mongify.suggestions.ts
+// source-code/project/workspace/mongifyRenderer/mongify.suggestions.ts
 var mongify = {
   methods: [
     "listCollections",
@@ -4337,7 +4337,7 @@ var mongify = {
   ]
 };
 
-// source-code/project/home/codeDiv/cursor.ts
+// source-code/project/workspace/codeDiv/cursor.ts
 var saveCursorPosition = (textEl) => {
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) {
@@ -4425,13 +4425,13 @@ function insertCharacterAtCursorPoint({
   range.collapse(true);
 }
 
-// source-code/project/home/mongifyRenderer/params.ts
+// source-code/project/workspace/mongifyRenderer/params.ts
 var Params = class {
   tabCount = 0;
 };
 var params = new Params();
 
-// source-code/project/home/mongifyRenderer/fields.suggestions.ts
+// source-code/project/workspace/mongifyRenderer/fields.suggestions.ts
 var FieldsSuggestions = class {
   regex = {
     trigger: /db\.getCollection\(".+"\)\.find\({[\s\n\t]+/,
@@ -4528,7 +4528,7 @@ var FieldsSuggestions = class {
 };
 var fieldsSuggestionsModel = new FieldsSuggestions();
 
-// source-code/project/home/mongifyRenderer/suggestions.ts
+// source-code/project/workspace/mongifyRenderer/suggestions.ts
 var getCursorPosition = () => {
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) {
@@ -4779,7 +4779,7 @@ var removeSuggestionBox = () => {
   suggestionsIsVisible = false;
 };
 
-// source-code/project/home/codeDiv/formatter/formatter.helper.ts
+// source-code/project/workspace/codeDiv/formatter/formatter.helper.ts
 var bracketsPairs = {
   "[": "]",
   "(": ")",
@@ -4847,7 +4847,7 @@ var getAllTextBeforeCursor = ({
   return range.toString();
 };
 
-// source-code/project/home/codeDiv/formatter/addNewLineWithEnterInsideBracket.ts
+// source-code/project/workspace/codeDiv/formatter/addNewLineWithEnterInsideBracket.ts
 var countHowManyTabsMustToAdd = ({
   codeEditorElement
 }) => {
@@ -4891,7 +4891,7 @@ var addNewLineWithEnterInsideBrackets = ({
   return true;
 };
 
-// source-code/project/home/codeDiv/formatter/addSecondBracket.ts
+// source-code/project/workspace/codeDiv/formatter/addSecondBracket.ts
 var mustAddCloseBracket = ({
   event,
   codeEditorElement
@@ -20206,7 +20206,7 @@ var Nc = uE;
 var aE = { ...Zi2, ...jo2 };
 var pE = [...us2, ...es2];
 
-// source-code/project/home/codeDiv/colorizer/colorizer.ts
+// source-code/project/workspace/codeDiv/colorizer/colorizer.ts
 var import_prismjs = __toESM(require_prism());
 var paintCode = ({ codeEditor }) => {
   const el2 = document.getElementById(codeEditor);
@@ -20222,7 +20222,7 @@ var paintCode = ({ codeEditor }) => {
   return true;
 };
 
-// source-code/project/home/codeDiv/formatter/formatEntireCode.ts
+// source-code/project/workspace/codeDiv/formatter/formatEntireCode.ts
 var formatEntireCodeWithKeyPattern = async ({
   event,
   codeEditor
@@ -20242,7 +20242,7 @@ var formatEntireCodeWithKeyPattern = async ({
   return true;
 };
 
-// source-code/project/home/codeDiv/codeEditor.ts
+// source-code/project/workspace/codeDiv/codeEditor.ts
 var addListeners = ({
   codeEditorContentId
 }) => {
@@ -20272,7 +20272,7 @@ var createCodeEditor = ({ output }) => {
   return codeEditorContentId;
 };
 
-// source-code/project/home/mongifyRenderer/mongify.coder.ts
+// source-code/project/workspace/mongifyRenderer/mongify.coder.ts
 var renderMongifyCodeDiv = (arg0) => {
   const { db, panelOutput } = arg0;
   const codeDivResponse = createDefaultWindow({
@@ -20332,8 +20332,8 @@ var renderMongifyCodeDiv = (arg0) => {
   });
 };
 
-// source-code/project/home/homeScreen.ts
-var ProjectHomeScreen = class extends Screen {
+// source-code/project/workspace/workspace.ts
+var ProjectWorkspaceScreen = class extends Screen {
   output;
   panelOutput;
   projectId;
@@ -20418,21 +20418,21 @@ var ProjectHomeScreen = class extends Screen {
     }
   }
 };
-var projectHomeScreen = new ProjectHomeScreen();
+var projectWorkspaceScreen = new ProjectWorkspaceScreen();
 
 // source-code/router/project.routes.ts
 var projectRouter = (routes = {}) => {
   return {
-    project_home: {
+    workspace: {
       go(projectId) {
-        Router.navigate(`/screen/home/${projectId}`);
+        Router.navigate(`/screen/workspace/${projectId}`);
       },
       set() {
-        routes["/screen/home/:projectId"] = (projectId) => {
+        routes["/screen/workspace/:projectId"] = (projectId) => {
           leftMenu.renderProjectMenu(projectId);
           hideScreens();
-          manualMenuEffect("home");
-          projectHomeScreen.render(projectId);
+          manualMenuEffect("workspace");
+          projectWorkspaceScreen.render(projectId);
         };
       }
     },

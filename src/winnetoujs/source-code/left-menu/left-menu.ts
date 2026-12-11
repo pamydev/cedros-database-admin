@@ -110,14 +110,14 @@ class LeftMenu {
 
     new $menuItem(
       {
-        ariaLabel: "Home",
+        ariaLabel: "Workspace",
         icon: createIcon(FolderKanban, { color: "grey" }),
-        label: "Home",
-        onclick: W.fx((self: HTMLElement) => {
-          appRouter.methods.project_home.go(_id);
-        }, "this"),
+        label: "Workspace",
+        onclick: W.fx(() => {
+          appRouter.methods.workspace.go(_id);
+        }),
       },
-      { identifier: "home" },
+      { identifier: "workspace" },
     ).create(output);
 
     new $menuItem(

@@ -67,7 +67,7 @@ class SelectProjectScreen extends Screen {
       chevronRight: true,
       imageURL: imgURL,
       onclick: W.fx(() => {
-        appRouter.methods.project_home.go(project.projectId);
+        appRouter.methods.workspace.go(project.projectId);
       }),
       output,
     });

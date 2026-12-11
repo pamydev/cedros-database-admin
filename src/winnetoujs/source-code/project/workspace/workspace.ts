@@ -6,7 +6,7 @@ import { Database } from "lucide";
 import { W } from "winnetoujs";
 import { renderMongifyCodeDiv } from "./mongifyRenderer/mongify.coder";
 
-class ProjectHomeScreen extends Screen {
+class ProjectWorkspaceScreen extends Screen {
   private output: string;
   private panelOutput: string;
   private projectId: string;
@@ -114,4 +114,4 @@ class ProjectHomeScreen extends Screen {
   }
 }
 
-export const projectHomeScreen = new ProjectHomeScreen();
+export const projectWorkspaceScreen = new ProjectWorkspaceScreen();

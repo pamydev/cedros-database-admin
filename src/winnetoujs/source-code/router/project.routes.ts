@@ -4,21 +4,21 @@ import { addConnectionScreen } from "@projectScreens/addConnection/addConnection
 import { mongoConnectionScreen } from "@projectScreens/addConnection/mongoConnectionScreen";
 import { mongifyConnectionScreen } from "@projectScreens/addConnection/mongifyConnectionScreen";
 import { redisConnectionScreen } from "@projectScreens/addConnection/redisConnectionScreen";
-import { projectHomeScreen } from "@projectScreens/home/homeScreen";
+import { projectWorkspaceScreen } from "@projectScreens/workspace/workspace";
 import { Router } from "winnetoujs/modules/router";
 
 export const projectRouter = (routes = {}) => {
   return {
-    project_home: {
+    workspace: {
       go(projectId: string) {
-        Router.navigate(`/screen/home/${projectId}`);
+        Router.navigate(`/screen/workspace/${projectId}`);
       },
       set() {
-        routes["/screen/home/:projectId"] = (projectId: string) => {
+        routes["/screen/workspace/:projectId"] = (projectId: string) => {
           leftMenu.renderProjectMenu(projectId);
           hideScreens();
-          manualMenuEffect("home");
-          projectHomeScreen.render(projectId);
+          manualMenuEffect("workspace");
+          projectWorkspaceScreen.render(projectId);
         };
       },
     },
