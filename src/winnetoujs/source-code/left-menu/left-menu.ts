@@ -1,14 +1,15 @@
 import { $div, $span } from "../common/common.wcto";
 import { W } from "winnetoujs";
 import {
-  createElement,
   Info,
   Plus,
   FolderKanban,
+  FolderCode,
   ClipboardPenLine,
   Logs,
   Settings,
   Power,
+  SquareDashedBottomCode,
 } from "lucide";
 import { $menuItem, $menuSeparator } from "./menu-item.wcto";
 import { createIcon } from "../helpers/icons.helper";
@@ -111,7 +112,7 @@ class LeftMenu {
     new $menuItem(
       {
         ariaLabel: "Workspace",
-        icon: createIcon(FolderKanban, { color: "grey" }),
+        icon: createIcon(SquareDashedBottomCode, { color: "blue" }),
         label: "Workspace",
         onclick: W.fx(() => {
           appRouter.methods.workspace.go(_id);

@@ -3139,6 +3139,15 @@ var Settings = [
   ["circle", { cx: "12", cy: "12", r: "3" }]
 ];
 
+// ../../node_modules/lucide/dist/esm/icons/square-dashed-bottom-code.mjs
+var SquareDashedBottomCode = [
+  ["path", { d: "M10 9.5 8 12l2 2.5" }],
+  ["path", { d: "M14 21h1" }],
+  ["path", { d: "m14 9.5 2 2.5-2 2.5" }],
+  ["path", { d: "M5 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2" }],
+  ["path", { d: "M9 21h1" }]
+];
+
 // source-code/left-menu/menu-item.wcto.js
 var $menuItem = class _$menuItem extends Constructos {
   // ========================================
@@ -3372,7 +3381,7 @@ var LeftMenu = class {
     new $menuItem(
       {
         ariaLabel: "Workspace",
-        icon: createIcon(FolderKanban, { color: "grey" }),
+        icon: createIcon(SquareDashedBottomCode, { color: "blue" }),
         label: "Workspace",
         onclick: W.fx(() => {
           appRouter.methods.workspace.go(_id);
@@ -20576,6 +20585,7 @@ lucide/dist/esm/icons/plus.mjs:
 lucide/dist/esm/icons/power.mjs:
 lucide/dist/esm/icons/refresh-ccw.mjs:
 lucide/dist/esm/icons/settings.mjs:
+lucide/dist/esm/icons/square-dashed-bottom-code.mjs:
 lucide/dist/esm/lucide.mjs:
   (**
    * @license lucide v1.31.0 - ISC
