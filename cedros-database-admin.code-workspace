@@ -28,12 +28,12 @@
     "window.density.layout": "default",
 
     "winnetoujs.fullPath": "/Users/pamydev/CedrosDev/cedros-database-admin/src/winnetoujs",
-    "workbench.colorTheme": "watermelon",
-    "editor.fontFamily": "JetBrains Mono",
-    // "editor.fontFamily": "Victor Mono",
-    "editor.fontSize": 13,
-    "editor.fontWeight": "400",
-    "editor.lineHeight": 2,
+    // "workbench.colorTheme": "watermelon",
+    // "editor.fontFamily": "JetBrains Mono",
+    // // "editor.fontFamily": "Victor Mono",
+    // "editor.fontSize": 13,
+    // "editor.fontWeight": "400",
+    "editor.lineHeight": 1.6,
     "editor.semanticHighlighting.enabled": true,
     "editor.tokenColorCustomizations": {
       "[watermelon]": {

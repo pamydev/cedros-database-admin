@@ -1,5 +1,5 @@
 import { IDatabasesColl } from "@projectTypes/contracts";
-import { createDefaultWindow } from "../codeDiv/defaultWindow";
+import { createDefaultWindow } from "../defaultWindow/defaultWindow";
 import { $buttonSecondary, $codeEditor } from "@common";
 import { printMongifyResult } from "./mongify.result";
 import {

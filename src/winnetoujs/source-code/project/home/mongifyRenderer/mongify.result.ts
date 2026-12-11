@@ -1,5 +1,5 @@
 import { formatJSON } from "@helpers/json.helper";
-import { createDefaultWindow } from "../codeDiv/defaultWindow";
+import { createDefaultWindow } from "../defaultWindow/defaultWindow";
 import { $div, $option, $select, $table, $td, $th, $tr } from "@common";
 import { W } from "winnetoujs";
 

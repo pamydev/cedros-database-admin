@@ -1,5 +1,5 @@
 import { $codeEditor } from "@common";
-import * as formatter from "./formatter";
+import * as formatter from "./formatter/formatter";
 import * as colorizer from "./colorizer";
 
 const addListeners = ({

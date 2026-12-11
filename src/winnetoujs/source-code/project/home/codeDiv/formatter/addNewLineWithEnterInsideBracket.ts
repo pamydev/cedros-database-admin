@@ -38,6 +38,8 @@ export const addNewLineWithEnterInsideBrackets = ({
     codeEditorElement,
   });
 
+  console.log({ nextCharIsABracket });
+
   let newChar = "\n" + "\t".repeat(countTabForEnter);
   if (nextCharIsABracket) {
     newChar =
