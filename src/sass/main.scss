@@ -1,9 +1,4 @@
-@use "../../src/winnetoujs/source-code/left-menu/left-menu.scss";
-@use "../../src/winnetoujs/source-code/helpers/icons.helper.scss";
-@use "../../src/winnetoujs/source-code/screens/screen.scss";
-@use "../../src/winnetoujs/source-code/helpers/listItem.helper.scss";
-@use "../../src/winnetoujs/source-code/project/workspace/workspace.scss";
-@use "../../src/winnetoujs/source-code/project/workspace/codeDiv/colorizer/colorizer.scss";
+@use "./generated";
 @use "./design-system.scss";
 @use "./code-editor.scss";
 

@@ -11,7 +11,7 @@ import { ChevronRight, Plus } from "lucide";
 import { W } from "winnetoujs";
 import { appRouter } from "../../router/router";
 import { leftMenu, manualMenuEffect } from "../../left-menu/left-menu";
-import { listItem } from "@helpers/listItem.helper";
+import { createListItem } from "../../components/listItem/listItem.component";
 import { IProject } from "@projectTypes/contracts";
 
 class SelectProjectScreen extends Screen {
@@ -61,7 +61,7 @@ class SelectProjectScreen extends Screen {
       ? `images://${uriProjectName}/${project.image}`
       : null;
 
-    listItem({
+    createListItem({
       label: project.name,
       subLabel: project.description,
       chevronRight: true,

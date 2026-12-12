@@ -6,6 +6,7 @@ import { mongifyConnectionScreen } from "@projectScreens/addConnection/mongifyCo
 import { redisConnectionScreen } from "@projectScreens/addConnection/redisConnectionScreen";
 import { projectWorkspaceScreen } from "@projectScreens/workspace/workspace";
 import { Router } from "winnetoujs/modules/router";
+import { projectSettingsScreen } from "@projectScreens/settings/settings";
 
 export const projectRouter = (routes = {}) => {
   return {
@@ -19,6 +20,18 @@ export const projectRouter = (routes = {}) => {
           hideScreens();
           manualMenuEffect("workspace");
           projectWorkspaceScreen.render(projectId);
+        };
+      },
+    },
+    settings: {
+      go(projectId: string) {
+        Router.navigate(`/screen/settings/${projectId}`);
+      },
+      set() {
+        routes["/screen/settings/:projectId"] = (projectId: string) => {
+          hideScreens();
+          manualMenuEffect("project-settings");
+          projectSettingsScreen.render(projectId);
         };
       },
     },

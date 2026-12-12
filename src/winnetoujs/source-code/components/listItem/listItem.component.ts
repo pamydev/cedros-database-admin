@@ -12,7 +12,7 @@ interface IListItem {
   onclick: string;
 }
 
-export const listItem = (args0: IListItem) => {
+export const createListItem = (args0: IListItem) => {
   const output = new $div({
     class: `LIST-ITEM`,
     onclick: args0.onclick,

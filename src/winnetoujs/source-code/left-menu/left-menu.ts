@@ -154,6 +154,7 @@ class LeftMenu {
         label: "Project settings",
         onclick: W.fx((self: HTMLElement) => {
           // appRouter.methods.projectHome.go();
+          appRouter.methods.settings.go(_id);
         }, "this"),
       },
       { identifier: "project-settings" },

@@ -14,7 +14,8 @@
       "@projectScreens/*": ["./source-code/project/*"],
       "@leftMenu": ["./source-code/left-menu/left-menu"],
       "@helpers/*": ["./source-code/helpers/*"],
-      "@projectTypes/*": ["../../types/*"]
+      "@projectTypes/*": ["../../types/*"],
+      "@components/*": ["./source-code/components/*"]
     }
   },
   "exclude": ["node_modules", "**/node_modules/*"],

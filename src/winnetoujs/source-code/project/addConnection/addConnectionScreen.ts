@@ -1,5 +1,5 @@
 import { $div } from "@common";
-import { listItem } from "@helpers/listItem.helper";
+import { createListItem } from "../../components/listItem/listItem.component";
 import { Screen } from "@screens/screen";
 import { W } from "winnetoujs";
 import { appRouter } from "../../router/router";
@@ -25,7 +25,7 @@ class AddConnectionScreen extends Screen {
       class: "PANEL",
     }).create(content).ids.div;
 
-    listItem({
+    createListItem({
       label: "MongoDB",
       onclick: W.fx(() => {
         appRouter.methods.add_mongo_connection.go(projectId);
@@ -33,7 +33,7 @@ class AddConnectionScreen extends Screen {
       output: this.output,
     });
 
-    listItem({
+    createListItem({
       label: "Redis",
       onclick: W.fx(() => {
         appRouter.methods.add_redis_connection.go(projectId);
@@ -41,7 +41,7 @@ class AddConnectionScreen extends Screen {
       output: this.output,
     });
 
-    listItem({
+    createListItem({
       label: "Cedros Mongify",
       onclick: W.fx(() => {
         appRouter.methods.add_mongify_connection.go(projectId);

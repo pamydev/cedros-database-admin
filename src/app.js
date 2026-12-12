@@ -3417,6 +3417,7 @@ var LeftMenu = class {
         icon: createIcon(Settings, { color: "yellow" }),
         label: "Project settings",
         onclick: W.fx((self2) => {
+          appRouter.methods.settings.go(_id);
         }, "this")
       },
       { identifier: "project-settings" }
@@ -3458,6 +3459,8 @@ var manualMenuEffect = (identifier) => {
 
 // source-code/screens/screen.ts
 var Screen = class {
+  async render(projectId) {
+  }
   buildScreen(args0) {
     if (this.exists(args0.identifier)) return "exists";
     const output = new $div(
@@ -3535,8 +3538,8 @@ var Screen = class {
   }
 };
 
-// source-code/helpers/listItem.helper.ts
-var listItem = (args0) => {
+// source-code/components/listItem/listItem.component.ts
+var createListItem = (args0) => {
   const output = new $div({
     class: `LIST-ITEM`,
     onclick: args0.onclick
@@ -3616,7 +3619,7 @@ var SelectProjectScreen = class extends Screen {
   printProject(project, output) {
     const uriProjectName = encodeURIComponent(project.name);
     const imgURL = project.image ? `images://${uriProjectName}/${project.image}` : null;
-    listItem({
+    createListItem({
       label: project.name,
       subLabel: project.description,
       chevronRight: true,
@@ -3757,21 +3760,21 @@ var AddConnectionScreen = class extends Screen {
     this.output = new $div({
       class: "PANEL"
     }).create(content).ids.div;
-    listItem({
+    createListItem({
       label: "MongoDB",
       onclick: W.fx(() => {
         appRouter.methods.add_mongo_connection.go(projectId);
       }),
       output: this.output
     });
-    listItem({
+    createListItem({
       label: "Redis",
       onclick: W.fx(() => {
         appRouter.methods.add_redis_connection.go(projectId);
       }),
       output: this.output
     });
-    listItem({
+    createListItem({
       label: "Cedros Mongify",
       onclick: W.fx(() => {
         appRouter.methods.add_mongify_connection.go(projectId);
@@ -20383,7 +20386,7 @@ var ProjectWorkspaceScreen = class extends Screen {
       }).create(output);
       return;
     }
-    listItem({
+    createListItem({
       label: "Databases list",
       output,
       subLabel: "Click on a database to view its collections and start working with it. You can also add new databases or remove existing ones.",
@@ -20392,7 +20395,7 @@ var ProjectWorkspaceScreen = class extends Screen {
     });
     console.table(databases);
     databases.forEach((db) => this.printDatabase(db, output));
-    listItem({
+    createListItem({
       label: "Workspaces list",
       output,
       subLabel: "Workspaces are saved queries and configurations for your databases. ",
@@ -20408,7 +20411,7 @@ var ProjectWorkspaceScreen = class extends Screen {
     const dbName = new $span({
       content: db.database_name
     }).constructoString();
-    listItem({
+    createListItem({
       label,
       subLabel: db.database_name,
       onclick: W.fx(() => {
@@ -20429,6 +20432,29 @@ var ProjectWorkspaceScreen = class extends Screen {
 };
 var projectWorkspaceScreen = new ProjectWorkspaceScreen();
 
+// source-code/project/settings/settings.ts
+var ProjectSettingsScreen = class extends Screen {
+  output;
+  render(projectId) {
+    const content = this.buildScreen({
+      output: "screen",
+      title: "Settings",
+      identifier: "project-settings"
+    });
+    if (content === "exists") return;
+    this.output = new $div({
+      class: "PANEL"
+    }).create(content).ids.div;
+    createListItem({
+      label: "Code Themes",
+      onclick: "",
+      output: this.output
+    });
+    return;
+  }
+};
+var projectSettingsScreen = new ProjectSettingsScreen();
+
 // source-code/router/project.routes.ts
 var projectRouter = (routes = {}) => {
   return {
@@ -20442,6 +20468,18 @@ var projectRouter = (routes = {}) => {
           hideScreens();
           manualMenuEffect("workspace");
           projectWorkspaceScreen.render(projectId);
+        };
+      }
+    },
+    settings: {
+      go(projectId) {
+        Router.navigate(`/screen/settings/${projectId}`);
+      },
+      set() {
+        routes["/screen/settings/:projectId"] = (projectId) => {
+          hideScreens();
+          manualMenuEffect("project-settings");
+          projectSettingsScreen.render(projectId);
         };
       }
     },

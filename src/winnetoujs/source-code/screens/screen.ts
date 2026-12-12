@@ -2,6 +2,8 @@ import { $div, $image } from "@common";
 import { createElement, ChevronLeft, ChevronRight } from "lucide";
 import { W } from "winnetoujs";
 export class Screen {
+  public async render(projectId: string) {}
+
   protected buildScreen(args0: {
     output: string;
     title: string;

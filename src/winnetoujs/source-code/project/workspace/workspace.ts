@@ -1,7 +1,7 @@
 import { $div, $span } from "@common";
 import { Screen } from "@screens/screen";
 import { IDatabasesColl } from "../../../../../types/contracts";
-import { listItem } from "@helpers/listItem.helper";
+import { createListItem } from "../../components/listItem/listItem.component";
 import { Database } from "lucide";
 import { W } from "winnetoujs";
 import { renderMongifyCodeDiv } from "./mongifyRenderer/mongify.coder";
@@ -61,7 +61,7 @@ class ProjectWorkspaceScreen extends Screen {
       return;
     }
 
-    listItem({
+    createListItem({
       label: "Databases list",
       output: output,
       subLabel:
@@ -75,7 +75,7 @@ class ProjectWorkspaceScreen extends Screen {
 
     // workspaces
 
-    listItem({
+    createListItem({
       label: "Workspaces list",
       output: output,
       subLabel:
@@ -93,7 +93,7 @@ class ProjectWorkspaceScreen extends Screen {
     const dbName = new $span({
       content: db.database_name,
     }).constructoString();
-    listItem({
+    createListItem({
       label: label,
       subLabel: db.database_name,
       onclick: W.fx(() => {
