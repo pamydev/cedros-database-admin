@@ -3,7 +3,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 0;
+  padding: 20px 10px;
+  padding-right: 5px;
   gap: 30px;
   border-radius: 8px;
   cursor: default;
@@ -14,11 +15,11 @@
   align-items: flex-start;
 }
 .LIST-ITEM:first-child {
-  padding-top: 0;
+  padding-top: 10px;
 }
 .LIST-ITEM:last-child {
   border-bottom: none;
-  padding-bottom: 0;
+  padding-bottom: 10px;
 }
 .LIST-ITEM:active {
   background-color: color-mix(var(--mac-control-hover-bg) 20%, transparent);
@@ -74,10 +75,16 @@
   opacity: 0.3;
 }
 
+.sub-component.select {
+  border: 0px;
+  padding: 0px;
+  padding-right: 6px;
+  outline: none;
+}
+
 .PANEL {
   width: 100%;
   max-width: 700px;
-  padding: 10px;
   background: var(--mac-window-bg);
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -221,29 +228,32 @@
   background: var(--mac-separator-soft);
 }
 
-.code-editor .token.comment, .code-editor .token.prolog, .code-editor .token.doctype, .code-editor .token.cdata {
+.code-editor-container {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+.code-editor-container .monokai .token.comment, .code-editor-container .monokai .token.prolog, .code-editor-container .monokai .token.doctype, .code-editor-container .monokai .token.cdata {
   color: var(--mac-secondary-text);
   font-style: italic;
 }
-.code-editor .token.punctuation {
+.code-editor-container .monokai .token.punctuation {
   color: var(--mac-secondary-text);
 }
-.code-editor .token.keyword, .code-editor .token.atrule {
+.code-editor-container .monokai .token.keyword, .code-editor-container .monokai .token.atrule {
   color: color-mix(in srgb, var(--mac-blue) 55%, var(--code-editor-red));
 }
-.code-editor .token.string, .code-editor .token.char, .code-editor .token.attr-value {
+.code-editor-container .monokai .token.string, .code-editor-container .monokai .token.char, .code-editor-container .monokai .token.attr-value {
   color: var(--code-editor-green);
 }
-.code-editor .token.number, .code-editor .token.boolean, .code-editor .token.constant {
+.code-editor-container .monokai .token.number, .code-editor-container .monokai .token.boolean, .code-editor-container .monokai .token.constant {
   color: var(--code-editor-red);
 }
-.code-editor .token.function, .code-editor .token.class-name, .code-editor .token.builtin {
+.code-editor-container .monokai .token.function, .code-editor-container .monokai .token.class-name, .code-editor-container .monokai .token.builtin {
   color: color-mix(in srgb, var(--mac-blue) 70%, var(--mac-text));
 }
-.code-editor .token.operator, .code-editor .token.property, .code-editor .token.parameter {
+.code-editor-container .monokai .token.operator, .code-editor-container .monokai .token.property, .code-editor-container .monokai .token.parameter {
   color: var(--mac-text);
 }
-.code-editor .token.regex, .code-editor .token.symbol, .code-editor .token.important {
+.code-editor-container .monokai .token.regex, .code-editor-container .monokai .token.symbol, .code-editor-container .monokai .token.important {
   color: color-mix(in srgb, var(--code-editor-red) 70%, var(--mac-text));
 }
 

@@ -8,8 +8,8 @@ description: "Documentation for components and constructors. Use when create lay
 To use panel, do the following:
 
 ```typescript
-import * as Panel from "@components/panel/panel.component";
-const output = Panel.createPanel({ output: containerId });
+import { createPanel } from "@components/panel/panel.component";
+const output = createPanel({ output: containerId });
 ```
 
 # List Item
@@ -17,6 +17,6 @@ const output = Panel.createPanel({ output: containerId });
 To use list item, do the following:
 
 ```typescript
-import * as ListItem from "@components/listItem/listItem.component";
-const output = ListItem.createListItem({ output: containerId });
+import { createListItem } from "@components/listItem/listItem.component";
+const output = createListItem({ output: containerId });
 ```

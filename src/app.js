@@ -3459,8 +3459,6 @@ var manualMenuEffect = (identifier) => {
 
 // source-code/screens/screen.ts
 var Screen = class {
-  async render(projectId) {
-  }
   buildScreen(args0) {
     if (this.exists(args0.identifier)) return "exists";
     const output = new $div(
@@ -3538,6 +3536,21 @@ var Screen = class {
   }
 };
 
+// source-code/components/listItem/sub-components/select.sub-component.ts
+function createSelect(arg0) {
+  const select = new $select({
+    onchange: W.fx(() => {
+      arg0.onchange();
+    }),
+    class: "sub-component select"
+  }).create(arg0.output).ids.select;
+  const options = arg0.options;
+  options.forEach((option) => {
+    new $option({ content: option.label, value: option.value }).create(select);
+  });
+  return select;
+}
+
 // source-code/components/listItem/listItem.component.ts
 var createListItem = (args0) => {
   const output = new $div({
@@ -3574,6 +3587,18 @@ var createListItem = (args0) => {
   const rightDiv = new $div({
     class: "RIGHT"
   }).create(output).ids.div;
+  mountRightSpace(args0, rightDiv);
+};
+function mountRightSpace(args0, rightDiv) {
+  var _a2;
+  if ((_a2 = args0.select) == null ? void 0 : _a2.enabled) {
+    createSelect({
+      onchange: args0.select.onchange,
+      options: args0.select.options,
+      output: rightDiv
+    });
+    return;
+  }
   if (args0.chevronRight !== false) {
     new $div({
       class: "CHEVRON-RIGHT",
@@ -3582,6 +3607,14 @@ var createListItem = (args0) => {
       })
     }).create(rightDiv);
   }
+}
+
+// source-code/components/panel/panel.component.ts
+var createPanel = ({ output }) => {
+  const divId = new $div({
+    class: "PANEL"
+  }).create(output).ids.div;
+  return divId;
 };
 
 // source-code/screens/select-project/select-project.ts
@@ -3610,9 +3643,7 @@ var SelectProjectScreen = class extends Screen {
       this.emptyProjects();
       return;
     }
-    const output = new $div({
-      class: "PANEL"
-    }).create(this.output).ids.div;
+    const output = createPanel({ output: this.output });
     console.log(`printed output in ${this.output}`);
     projects.forEach((project) => this.printProject(project, output));
   }
@@ -20222,13 +20253,10 @@ var pE = [...us2, ...es2];
 var import_prismjs = __toESM(require_prism());
 var paintCode = ({ codeEditor }) => {
   const el2 = document.getElementById(codeEditor);
+  el2.classList.add("monokai");
   const cursorPosition = saveCursorPosition(el2);
   const code = el2.innerText;
-  const colorizedCode = import_prismjs.default.highlight(
-    code,
-    import_prismjs.default.languages.javascript,
-    "javascript"
-  );
+  const colorizedCode = import_prismjs.default.highlight(code, import_prismjs.default.languages.js, "js");
   el2.innerHTML = colorizedCode;
   restoreCursorPosition(el2, cursorPosition);
   return true;
@@ -20442,13 +20470,27 @@ var ProjectSettingsScreen = class extends Screen {
       identifier: "project-settings"
     });
     if (content === "exists") return;
-    this.output = new $div({
-      class: "PANEL"
-    }).create(content).ids.div;
+    this.output = createPanel({ output: content });
     createListItem({
-      label: "Code Themes",
-      onclick: "",
-      output: this.output
+      label: "Code Theme",
+      output: this.output,
+      chevronRight: false,
+      select: {
+        enabled: true,
+        onchange: () => {
+          alert("teste");
+        },
+        options: [
+          {
+            label: "Monokai",
+            value: "monokai"
+          },
+          {
+            label: "Nord",
+            value: "nord"
+          }
+        ]
+      }
     });
     return;
   }

@@ -13,6 +13,7 @@ import { appRouter } from "../../router/router";
 import { leftMenu, manualMenuEffect } from "../../left-menu/left-menu";
 import { createListItem } from "../../components/listItem/listItem.component";
 import { IProject } from "@projectTypes/contracts";
+import { createPanel } from "@components/panel/panel.component";
 
 class SelectProjectScreen extends Screen {
   private output: string;
@@ -46,9 +47,7 @@ class SelectProjectScreen extends Screen {
       return;
     }
 
-    const output = new $div({
-      class: "PANEL",
-    }).create(this.output).ids.div;
+    const output = createPanel({ output: this.output });
     console.log(`printed output in ${this.output}`);
     projects.forEach((project) => this.printProject(project, output));
   }

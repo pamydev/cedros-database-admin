@@ -1,6 +1,7 @@
 import { $backgroundImage, $div, $image } from "@common";
 import { createIcon } from "@icons";
 import { ChevronRight, IconNode } from "lucide";
+import { createSelect } from "./sub-components/select.sub-component";
 
 interface IListItem {
   output: string;
@@ -9,7 +10,12 @@ interface IListItem {
   icon?: IconNode;
   imageURL?: string;
   chevronRight?: boolean;
-  onclick: string;
+  onclick?: string;
+  select?: {
+    enabled: boolean;
+    options: { label: string; value: string }[];
+    onchange: Function;
+  };
 }
 
 export const createListItem = (args0: IListItem) => {
@@ -54,6 +60,19 @@ export const createListItem = (args0: IListItem) => {
     class: "RIGHT",
   }).create(output).ids.div;
 
+  mountRightSpace(args0, rightDiv);
+};
+
+function mountRightSpace(args0: IListItem, rightDiv: string) {
+  if (args0.select?.enabled) {
+    createSelect({
+      onchange: args0.select.onchange,
+      options: args0.select.options,
+      output: rightDiv,
+    });
+    return;
+  }
+
   if (args0.chevronRight !== false) {
     new $div({
       class: "CHEVRON-RIGHT",
@@ -62,4 +81,4 @@ export const createListItem = (args0: IListItem) => {
       }),
     }).create(rightDiv);
   }
-};
+}

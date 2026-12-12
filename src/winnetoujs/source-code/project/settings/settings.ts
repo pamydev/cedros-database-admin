@@ -1,6 +1,6 @@
-import { $div } from "@common";
 import { createListItem } from "../../components/listItem/listItem.component";
 import { Screen } from "@screens/screen";
+import { createPanel } from "@components/panel/panel.component";
 
 class ProjectSettingsScreen extends Screen {
   private output: string;
@@ -11,13 +11,27 @@ class ProjectSettingsScreen extends Screen {
       identifier: "project-settings",
     });
     if (content === "exists") return;
-    this.output = new $div({
-      class: "PANEL",
-    }).create(content).ids.div;
+    this.output = createPanel({ output: content });
     createListItem({
-      label: "Code Themes",
-      onclick: "",
+      label: "Code Theme",
       output: this.output,
+      chevronRight: false,
+      select: {
+        enabled: true,
+        onchange: () => {
+          alert("teste");
+        },
+        options: [
+          {
+            label: "Monokai",
+            value: "monokai",
+          },
+          {
+            label: "Nord",
+            value: "nord",
+          },
+        ],
+      },
     });
 
     return;
