@@ -10,7 +10,6 @@ import { createIcon } from "@icons";
 import { Plus } from "lucide";
 import { W } from "winnetoujs";
 import { appRouter } from "../../router/router";
-import { manualMenuEffect } from "../../left-menu/left-menu";
 
 class NewProjectScreen extends Screen {
   private output: string;

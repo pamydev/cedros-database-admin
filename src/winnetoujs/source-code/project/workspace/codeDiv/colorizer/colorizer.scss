@@ -1,83 +1,231 @@
-.code-editor-container {
-  background-color: #00000099 !important;
-  .monokai {
-    .token {
-      &.comment,
-      &.prolog,
-      &.doctype,
-      &.cdata {
-        color: var(--mac-secondary-text);
-        font-style: italic;
-      }
+@mixin syntax-theme(
+  $background,
+  $text,
+  $comment,
+  $keyword,
+  $string,
+  $number,
+  $function,
+  $operator
+) {
+  color: $text;
+  caret-color: $text;
 
-      &.punctuation {
-        color: var(--mac-secondary-text);
-      }
-
-      &.keyword,
-      &.atrule {
-        color: color-mix(in srgb, var(--mac-blue) 55%, var(--code-editor-red));
-      }
-
-      &.string,
-      &.char,
-      &.attr-value {
-        color: var(--code-editor-green);
-      }
-
-      &.number,
-      &.boolean,
-      &.constant {
-        color: var(--code-editor-red);
-      }
-
-      &.function,
-      &.class-name,
-      &.builtin {
-        color: color-mix(in srgb, var(--mac-blue) 70%, var(--mac-text));
-      }
-
-      &.operator,
-      &.property,
-      &.parameter {
-        color: var(--mac-text);
-      }
-
-      &.regex,
-      &.symbol,
-      &.important {
-        color: color-mix(in srgb, var(--code-editor-red) 70%, var(--mac-text));
-      }
+  .token {
+    &.comment,
+    &.prolog,
+    &.doctype,
+    &.cdata {
+      color: $comment;
+      font-style: italic;
+    }
+    &.punctuation,
+    &.parameter {
+      color: $text;
+    }
+    &.keyword,
+    &.atrule {
+      color: $keyword;
+    }
+    &.string,
+    &.char,
+    &.attr-value {
+      color: $string;
+    }
+    &.number,
+    &.boolean,
+    &.constant,
+    &.symbol {
+      color: $number;
+    }
+    &.function,
+    &.class-name,
+    &.builtin {
+      color: $function;
+    }
+    &.operator,
+    &.property {
+      color: $operator;
+    }
+    &.regex,
+    &.important {
+      color: $number;
     }
   }
 }
 
-.nord {
+.code-editor-container:has(> .monokai) {
+  background: #272822 !important;
+  .monokai {
+    @include syntax-theme(
+      #272822,
+      #f8f8f2,
+      #a6a68a,
+      #f92672,
+      #e6db74,
+      #ae81ff,
+      #a6e22e,
+      #f92672
+    );
+  }
 }
 
-.darcula {
+.code-editor-container:has(> .nord) {
+  background: #2e3440 !important;
+  .nord {
+    @include syntax-theme(
+      #2e3440,
+      #d8dee9,
+      #8c9bb0,
+      #81a1c1,
+      #a3be8c,
+      #b48ead,
+      #88c0d0,
+      #81a1c1
+    );
+  }
 }
 
-.one-dark {
+.code-editor-container:has(> .darcula) {
+  background: #2b2b2b !important;
+  .darcula {
+    @include syntax-theme(
+      #2b2b2b,
+      #a9b7c6,
+      #929292,
+      #cc7832,
+      #a5c261,
+      #6897bb,
+      #ffc66d,
+      #a9b7c6
+    );
+  }
 }
 
-.github-dark {
+.code-editor-container:has(> .one-dark) {
+  background: #282c34 !important;
+  .one-dark {
+    @include syntax-theme(
+      #282c34,
+      #abb2bf,
+      #7f8899,
+      #c678dd,
+      #98c379,
+      #d19a66,
+      #61afef,
+      #56b6c2
+    );
+  }
 }
 
-.solarized-dark {
+.code-editor-container:has(> .github-dark) {
+  background: #0d1117 !important;
+  .github-dark {
+    @include syntax-theme(
+      #0d1117,
+      #c9d1d9,
+      #8b949e,
+      #ff7b72,
+      #a5d6ff,
+      #79c0ff,
+      #d2a8ff,
+      #ff7b72
+    );
+  }
 }
 
-.tokyo-night {
+.code-editor-container:has(> .solarized-dark) {
+  background: #002b36 !important;
+  .solarized-dark {
+    @include syntax-theme(
+      #002b36,
+      #93a1a1,
+      #839496,
+      #859900,
+      #2aa198,
+      #d33682,
+      #268bd2,
+      #859900
+    );
+  }
 }
 
-.nord-light {
+.code-editor-container:has(> .tokyo-night) {
+  background: #1a1b26 !important;
+  .tokyo-night {
+    @include syntax-theme(
+      #1a1b26,
+      #c0caf5,
+      #8a94bd,
+      #bb9af7,
+      #9ece6a,
+      #ff9e64,
+      #7aa2f7,
+      #89ddff
+    );
+  }
 }
 
-.github-light {
+.code-editor-container:has(> .nord-light) {
+  background: #eceff4 !important;
+  .nord-light {
+    @include syntax-theme(
+      #eceff4,
+      #2e3440,
+      #59677d,
+      #5e81ac,
+      #58763d,
+      #8b557a,
+      #3d7080,
+      #5e81ac
+    );
+  }
 }
 
-.one-light {
+.code-editor-container:has(> .github-light) {
+  background: #ffffff !important;
+  .github-light {
+    @include syntax-theme(
+      #ffffff,
+      #24292f,
+      #57606a,
+      #cf222e,
+      #0a3069,
+      #0550ae,
+      #8250df,
+      #cf222e
+    );
+  }
 }
 
-.solarized-light {
+.code-editor-container:has(> .one-light) {
+  background: #fafafa !important;
+  .one-light {
+    @include syntax-theme(
+      #fafafa,
+      #383a42,
+      #696c77,
+      #a626a4,
+      #407a1d,
+      #986801,
+      #4078a0,
+      #0184bc
+    );
+  }
+}
+
+.code-editor-container:has(> .solarized-light) {
+  background: #fdf6e3 !important;
+  .solarized-light {
+    @include syntax-theme(
+      #fdf6e3,
+      #586e75,
+      #657b83,
+      #6c7100,
+      #087e76,
+      #a61761,
+      #006da5,
+      #6c7100
+    );
+  }
 }

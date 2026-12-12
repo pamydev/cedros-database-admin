@@ -110,7 +110,7 @@
 </winnetou>
 
 <winnetou d="content editable">
-  <div id="[[codeEditor]]" class="code-editor-container">
+  <div id="[[codeEditor]]" class="code-editor-container {{class?}}">
     <pre
       id="[[contentEditable]]"
       class="code-editor"
@@ -131,7 +131,11 @@
 </winnetou>
 
 <winnetou d="option">
-  <option id="[[option]]" value="{{value?}}" class="{{class?}}">
+  <option
+    id="[[option]]"
+    value="{{value?}}"
+    class="{{class?}}"
+    selected="{{selected?}}">
     {{content}}
   </option>
 </winnetou>

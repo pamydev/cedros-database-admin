@@ -8,6 +8,7 @@ import {
   IGetMongifyCollectionsArgs,
   IMongifySendQueryArgs,
   IDatabasesColl,
+  IColorTheme,
 } from "@projectTypes/contracts";
 
 export const systemAPI: systemApi = {
@@ -16,6 +17,13 @@ export const systemAPI: systemApi = {
 };
 
 export const database = {
+  colorTheme: {
+    save: (args: IColorTheme): Promise<string> =>
+      ipcRenderer.invoke(ipcChannels.colorTheme.save, args),
+    get: (args: IColorTheme): Promise<string> =>
+      ipcRenderer.invoke(ipcChannels.colorTheme.get, args),
+  },
+
   createNewProject: (args: ICreateNewProjectArgs): Promise<boolean> =>
     ipcRenderer.invoke(ipcChannels.create_new_project, args),
 
@@ -47,23 +55,3 @@ export const database = {
 
 contextBridge.exposeInMainWorld("systemAPI", systemAPI);
 contextBridge.exposeInMainWorld("database", database);
-
-[
-  {
-    name: "John",
-    age: 55,
-  },
-  {
-    name: "Sam",
-    age: 35,
-  },
-  {
-    name: "Rute",
-    age: 55,
-    role: "Senior",
-  },
-  {
-    name: "Carmen",
-    card: false,
-  },
-];

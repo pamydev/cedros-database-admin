@@ -52,3 +52,8 @@ export interface IMongifySendQueryArgs {
   databaseId: string;
   command: string;
 }
+
+export interface IColorTheme {
+  projectId: string;
+  colorThemeName?: string;
+}

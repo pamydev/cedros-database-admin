@@ -10,4 +10,8 @@ export const ipcChannels = {
     get_collections: "mongify:get-collections",
     send_query: "mongify:send-query",
   },
+  colorTheme: {
+    save: "api:colorTheme:save",
+    get: "api:colorTheme:get",
+  },
 };

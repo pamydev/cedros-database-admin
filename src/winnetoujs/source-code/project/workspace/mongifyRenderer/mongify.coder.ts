@@ -43,7 +43,10 @@ export const renderMongifyCodeDiv = (arg0: {
     messageText: "Update suggestions",
   });
 
-  const codeEditorContentId = createCodeEditor({ output });
+  const codeEditorContentId = createCodeEditor({
+    output,
+    projectId: db.projectId,
+  });
 
   document
     .getElementById(codeEditorContentId)

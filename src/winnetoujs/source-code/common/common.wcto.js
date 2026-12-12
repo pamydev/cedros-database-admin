@@ -637,6 +637,7 @@ export class $codeEditor extends Constructos {
  /**
   * 
   * @param {object} [elements]
+  * @param {any} [elements.class]  
   * @param {any} [elements.oninput]  
   * @param {any} [elements.style]  
   * @param {object} [options]
@@ -664,7 +665,7 @@ export class $codeEditor extends Constructos {
   */
  code (props) {
   return `
-  <div id="codeEditor-win-${this.identifier}" class="code-editor-container">
+  <div id="codeEditor-win-${this.identifier}" class="code-editor-container ${props?.class || ""}">
     <pre       id="contentEditable-win-${this.identifier}"
       class="code-editor"
       contenteditable="true"
@@ -771,6 +772,7 @@ export class $option extends Constructos {
   * @param {object} elements
   * @param {any} [elements.value]  
   * @param {any} [elements.class]  
+  * @param {any} [elements.selected]  
   * @param {any} elements.content  
   * @param {object} [options]
   * @param {string} [options.identifier]
@@ -797,7 +799,10 @@ export class $option extends Constructos {
   */
  code (props) {
   return `
-  <option id="option-win-${this.identifier}" value="${props?.value || ""}" class="${props?.class || ""}">
+  <option     id="option-win-${this.identifier}"
+    value="${props?.value || ""}"
+    class="${props?.class || ""}"
+    selected="${props?.selected || ""}">
     ${props?.content || ""}
   </option>
 `;

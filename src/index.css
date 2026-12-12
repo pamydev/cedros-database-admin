@@ -228,33 +228,367 @@
   background: var(--mac-separator-soft);
 }
 
-.code-editor-container {
-  background-color: rgba(0, 0, 0, 0.6) !important;
+.code-editor-container:has(> .monokai) {
+  background: #272822 !important;
 }
-.code-editor-container .monokai .token.comment, .code-editor-container .monokai .token.prolog, .code-editor-container .monokai .token.doctype, .code-editor-container .monokai .token.cdata {
-  color: var(--mac-secondary-text);
+.code-editor-container:has(> .monokai) .monokai {
+  color: #f8f8f2;
+  caret-color: #f8f8f2;
+}
+.code-editor-container:has(> .monokai) .monokai .token.comment, .code-editor-container:has(> .monokai) .monokai .token.prolog, .code-editor-container:has(> .monokai) .monokai .token.doctype, .code-editor-container:has(> .monokai) .monokai .token.cdata {
+  color: #a6a68a;
   font-style: italic;
 }
-.code-editor-container .monokai .token.punctuation {
-  color: var(--mac-secondary-text);
+.code-editor-container:has(> .monokai) .monokai .token.punctuation, .code-editor-container:has(> .monokai) .monokai .token.parameter {
+  color: #f8f8f2;
 }
-.code-editor-container .monokai .token.keyword, .code-editor-container .monokai .token.atrule {
-  color: color-mix(in srgb, var(--mac-blue) 55%, var(--code-editor-red));
+.code-editor-container:has(> .monokai) .monokai .token.keyword, .code-editor-container:has(> .monokai) .monokai .token.atrule {
+  color: #f92672;
 }
-.code-editor-container .monokai .token.string, .code-editor-container .monokai .token.char, .code-editor-container .monokai .token.attr-value {
-  color: var(--code-editor-green);
+.code-editor-container:has(> .monokai) .monokai .token.string, .code-editor-container:has(> .monokai) .monokai .token.char, .code-editor-container:has(> .monokai) .monokai .token.attr-value {
+  color: #e6db74;
 }
-.code-editor-container .monokai .token.number, .code-editor-container .monokai .token.boolean, .code-editor-container .monokai .token.constant {
-  color: var(--code-editor-red);
+.code-editor-container:has(> .monokai) .monokai .token.number, .code-editor-container:has(> .monokai) .monokai .token.boolean, .code-editor-container:has(> .monokai) .monokai .token.constant, .code-editor-container:has(> .monokai) .monokai .token.symbol {
+  color: #ae81ff;
 }
-.code-editor-container .monokai .token.function, .code-editor-container .monokai .token.class-name, .code-editor-container .monokai .token.builtin {
-  color: color-mix(in srgb, var(--mac-blue) 70%, var(--mac-text));
+.code-editor-container:has(> .monokai) .monokai .token.function, .code-editor-container:has(> .monokai) .monokai .token.class-name, .code-editor-container:has(> .monokai) .monokai .token.builtin {
+  color: #a6e22e;
 }
-.code-editor-container .monokai .token.operator, .code-editor-container .monokai .token.property, .code-editor-container .monokai .token.parameter {
-  color: var(--mac-text);
+.code-editor-container:has(> .monokai) .monokai .token.operator, .code-editor-container:has(> .monokai) .monokai .token.property {
+  color: #f92672;
 }
-.code-editor-container .monokai .token.regex, .code-editor-container .monokai .token.symbol, .code-editor-container .monokai .token.important {
-  color: color-mix(in srgb, var(--code-editor-red) 70%, var(--mac-text));
+.code-editor-container:has(> .monokai) .monokai .token.regex, .code-editor-container:has(> .monokai) .monokai .token.important {
+  color: #ae81ff;
+}
+
+.code-editor-container:has(> .nord) {
+  background: #2e3440 !important;
+}
+.code-editor-container:has(> .nord) .nord {
+  color: #d8dee9;
+  caret-color: #d8dee9;
+}
+.code-editor-container:has(> .nord) .nord .token.comment, .code-editor-container:has(> .nord) .nord .token.prolog, .code-editor-container:has(> .nord) .nord .token.doctype, .code-editor-container:has(> .nord) .nord .token.cdata {
+  color: #8c9bb0;
+  font-style: italic;
+}
+.code-editor-container:has(> .nord) .nord .token.punctuation, .code-editor-container:has(> .nord) .nord .token.parameter {
+  color: #d8dee9;
+}
+.code-editor-container:has(> .nord) .nord .token.keyword, .code-editor-container:has(> .nord) .nord .token.atrule {
+  color: #81a1c1;
+}
+.code-editor-container:has(> .nord) .nord .token.string, .code-editor-container:has(> .nord) .nord .token.char, .code-editor-container:has(> .nord) .nord .token.attr-value {
+  color: #a3be8c;
+}
+.code-editor-container:has(> .nord) .nord .token.number, .code-editor-container:has(> .nord) .nord .token.boolean, .code-editor-container:has(> .nord) .nord .token.constant, .code-editor-container:has(> .nord) .nord .token.symbol {
+  color: #b48ead;
+}
+.code-editor-container:has(> .nord) .nord .token.function, .code-editor-container:has(> .nord) .nord .token.class-name, .code-editor-container:has(> .nord) .nord .token.builtin {
+  color: #88c0d0;
+}
+.code-editor-container:has(> .nord) .nord .token.operator, .code-editor-container:has(> .nord) .nord .token.property {
+  color: #81a1c1;
+}
+.code-editor-container:has(> .nord) .nord .token.regex, .code-editor-container:has(> .nord) .nord .token.important {
+  color: #b48ead;
+}
+
+.code-editor-container:has(> .darcula) {
+  background: #2b2b2b !important;
+}
+.code-editor-container:has(> .darcula) .darcula {
+  color: #a9b7c6;
+  caret-color: #a9b7c6;
+}
+.code-editor-container:has(> .darcula) .darcula .token.comment, .code-editor-container:has(> .darcula) .darcula .token.prolog, .code-editor-container:has(> .darcula) .darcula .token.doctype, .code-editor-container:has(> .darcula) .darcula .token.cdata {
+  color: #929292;
+  font-style: italic;
+}
+.code-editor-container:has(> .darcula) .darcula .token.punctuation, .code-editor-container:has(> .darcula) .darcula .token.parameter {
+  color: #a9b7c6;
+}
+.code-editor-container:has(> .darcula) .darcula .token.keyword, .code-editor-container:has(> .darcula) .darcula .token.atrule {
+  color: #cc7832;
+}
+.code-editor-container:has(> .darcula) .darcula .token.string, .code-editor-container:has(> .darcula) .darcula .token.char, .code-editor-container:has(> .darcula) .darcula .token.attr-value {
+  color: #a5c261;
+}
+.code-editor-container:has(> .darcula) .darcula .token.number, .code-editor-container:has(> .darcula) .darcula .token.boolean, .code-editor-container:has(> .darcula) .darcula .token.constant, .code-editor-container:has(> .darcula) .darcula .token.symbol {
+  color: #6897bb;
+}
+.code-editor-container:has(> .darcula) .darcula .token.function, .code-editor-container:has(> .darcula) .darcula .token.class-name, .code-editor-container:has(> .darcula) .darcula .token.builtin {
+  color: #ffc66d;
+}
+.code-editor-container:has(> .darcula) .darcula .token.operator, .code-editor-container:has(> .darcula) .darcula .token.property {
+  color: #a9b7c6;
+}
+.code-editor-container:has(> .darcula) .darcula .token.regex, .code-editor-container:has(> .darcula) .darcula .token.important {
+  color: #6897bb;
+}
+
+.code-editor-container:has(> .one-dark) {
+  background: #282c34 !important;
+}
+.code-editor-container:has(> .one-dark) .one-dark {
+  color: #abb2bf;
+  caret-color: #abb2bf;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.comment, .code-editor-container:has(> .one-dark) .one-dark .token.prolog, .code-editor-container:has(> .one-dark) .one-dark .token.doctype, .code-editor-container:has(> .one-dark) .one-dark .token.cdata {
+  color: #7f8899;
+  font-style: italic;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.punctuation, .code-editor-container:has(> .one-dark) .one-dark .token.parameter {
+  color: #abb2bf;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.keyword, .code-editor-container:has(> .one-dark) .one-dark .token.atrule {
+  color: #c678dd;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.string, .code-editor-container:has(> .one-dark) .one-dark .token.char, .code-editor-container:has(> .one-dark) .one-dark .token.attr-value {
+  color: #98c379;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.number, .code-editor-container:has(> .one-dark) .one-dark .token.boolean, .code-editor-container:has(> .one-dark) .one-dark .token.constant, .code-editor-container:has(> .one-dark) .one-dark .token.symbol {
+  color: #d19a66;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.function, .code-editor-container:has(> .one-dark) .one-dark .token.class-name, .code-editor-container:has(> .one-dark) .one-dark .token.builtin {
+  color: #61afef;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.operator, .code-editor-container:has(> .one-dark) .one-dark .token.property {
+  color: #56b6c2;
+}
+.code-editor-container:has(> .one-dark) .one-dark .token.regex, .code-editor-container:has(> .one-dark) .one-dark .token.important {
+  color: #d19a66;
+}
+
+.code-editor-container:has(> .github-dark) {
+  background: #0d1117 !important;
+}
+.code-editor-container:has(> .github-dark) .github-dark {
+  color: #c9d1d9;
+  caret-color: #c9d1d9;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.comment, .code-editor-container:has(> .github-dark) .github-dark .token.prolog, .code-editor-container:has(> .github-dark) .github-dark .token.doctype, .code-editor-container:has(> .github-dark) .github-dark .token.cdata {
+  color: #8b949e;
+  font-style: italic;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.punctuation, .code-editor-container:has(> .github-dark) .github-dark .token.parameter {
+  color: #c9d1d9;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.keyword, .code-editor-container:has(> .github-dark) .github-dark .token.atrule {
+  color: #ff7b72;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.string, .code-editor-container:has(> .github-dark) .github-dark .token.char, .code-editor-container:has(> .github-dark) .github-dark .token.attr-value {
+  color: #a5d6ff;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.number, .code-editor-container:has(> .github-dark) .github-dark .token.boolean, .code-editor-container:has(> .github-dark) .github-dark .token.constant, .code-editor-container:has(> .github-dark) .github-dark .token.symbol {
+  color: #79c0ff;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.function, .code-editor-container:has(> .github-dark) .github-dark .token.class-name, .code-editor-container:has(> .github-dark) .github-dark .token.builtin {
+  color: #d2a8ff;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.operator, .code-editor-container:has(> .github-dark) .github-dark .token.property {
+  color: #ff7b72;
+}
+.code-editor-container:has(> .github-dark) .github-dark .token.regex, .code-editor-container:has(> .github-dark) .github-dark .token.important {
+  color: #79c0ff;
+}
+
+.code-editor-container:has(> .solarized-dark) {
+  background: #002b36 !important;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark {
+  color: #93a1a1;
+  caret-color: #93a1a1;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.comment, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.prolog, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.doctype, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.cdata {
+  color: #839496;
+  font-style: italic;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.punctuation, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.parameter {
+  color: #93a1a1;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.keyword, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.atrule {
+  color: #859900;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.string, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.char, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.attr-value {
+  color: #2aa198;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.number, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.boolean, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.constant, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.symbol {
+  color: #d33682;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.function, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.class-name, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.builtin {
+  color: #268bd2;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.operator, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.property {
+  color: #859900;
+}
+.code-editor-container:has(> .solarized-dark) .solarized-dark .token.regex, .code-editor-container:has(> .solarized-dark) .solarized-dark .token.important {
+  color: #d33682;
+}
+
+.code-editor-container:has(> .tokyo-night) {
+  background: #1a1b26 !important;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night {
+  color: #c0caf5;
+  caret-color: #c0caf5;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.comment, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.prolog, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.doctype, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.cdata {
+  color: #8a94bd;
+  font-style: italic;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.punctuation, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.parameter {
+  color: #c0caf5;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.keyword, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.atrule {
+  color: #bb9af7;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.string, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.char, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.attr-value {
+  color: #9ece6a;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.number, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.boolean, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.constant, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.symbol {
+  color: #ff9e64;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.function, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.class-name, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.builtin {
+  color: #7aa2f7;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.operator, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.property {
+  color: #89ddff;
+}
+.code-editor-container:has(> .tokyo-night) .tokyo-night .token.regex, .code-editor-container:has(> .tokyo-night) .tokyo-night .token.important {
+  color: #ff9e64;
+}
+
+.code-editor-container:has(> .nord-light) {
+  background: #eceff4 !important;
+}
+.code-editor-container:has(> .nord-light) .nord-light {
+  color: #2e3440;
+  caret-color: #2e3440;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.comment, .code-editor-container:has(> .nord-light) .nord-light .token.prolog, .code-editor-container:has(> .nord-light) .nord-light .token.doctype, .code-editor-container:has(> .nord-light) .nord-light .token.cdata {
+  color: #59677d;
+  font-style: italic;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.punctuation, .code-editor-container:has(> .nord-light) .nord-light .token.parameter {
+  color: #2e3440;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.keyword, .code-editor-container:has(> .nord-light) .nord-light .token.atrule {
+  color: #5e81ac;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.string, .code-editor-container:has(> .nord-light) .nord-light .token.char, .code-editor-container:has(> .nord-light) .nord-light .token.attr-value {
+  color: #58763d;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.number, .code-editor-container:has(> .nord-light) .nord-light .token.boolean, .code-editor-container:has(> .nord-light) .nord-light .token.constant, .code-editor-container:has(> .nord-light) .nord-light .token.symbol {
+  color: #8b557a;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.function, .code-editor-container:has(> .nord-light) .nord-light .token.class-name, .code-editor-container:has(> .nord-light) .nord-light .token.builtin {
+  color: #3d7080;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.operator, .code-editor-container:has(> .nord-light) .nord-light .token.property {
+  color: #5e81ac;
+}
+.code-editor-container:has(> .nord-light) .nord-light .token.regex, .code-editor-container:has(> .nord-light) .nord-light .token.important {
+  color: #8b557a;
+}
+
+.code-editor-container:has(> .github-light) {
+  background: #ffffff !important;
+}
+.code-editor-container:has(> .github-light) .github-light {
+  color: #24292f;
+  caret-color: #24292f;
+}
+.code-editor-container:has(> .github-light) .github-light .token.comment, .code-editor-container:has(> .github-light) .github-light .token.prolog, .code-editor-container:has(> .github-light) .github-light .token.doctype, .code-editor-container:has(> .github-light) .github-light .token.cdata {
+  color: #57606a;
+  font-style: italic;
+}
+.code-editor-container:has(> .github-light) .github-light .token.punctuation, .code-editor-container:has(> .github-light) .github-light .token.parameter {
+  color: #24292f;
+}
+.code-editor-container:has(> .github-light) .github-light .token.keyword, .code-editor-container:has(> .github-light) .github-light .token.atrule {
+  color: #cf222e;
+}
+.code-editor-container:has(> .github-light) .github-light .token.string, .code-editor-container:has(> .github-light) .github-light .token.char, .code-editor-container:has(> .github-light) .github-light .token.attr-value {
+  color: #0a3069;
+}
+.code-editor-container:has(> .github-light) .github-light .token.number, .code-editor-container:has(> .github-light) .github-light .token.boolean, .code-editor-container:has(> .github-light) .github-light .token.constant, .code-editor-container:has(> .github-light) .github-light .token.symbol {
+  color: #0550ae;
+}
+.code-editor-container:has(> .github-light) .github-light .token.function, .code-editor-container:has(> .github-light) .github-light .token.class-name, .code-editor-container:has(> .github-light) .github-light .token.builtin {
+  color: #8250df;
+}
+.code-editor-container:has(> .github-light) .github-light .token.operator, .code-editor-container:has(> .github-light) .github-light .token.property {
+  color: #cf222e;
+}
+.code-editor-container:has(> .github-light) .github-light .token.regex, .code-editor-container:has(> .github-light) .github-light .token.important {
+  color: #0550ae;
+}
+
+.code-editor-container:has(> .one-light) {
+  background: #fafafa !important;
+}
+.code-editor-container:has(> .one-light) .one-light {
+  color: #383a42;
+  caret-color: #383a42;
+}
+.code-editor-container:has(> .one-light) .one-light .token.comment, .code-editor-container:has(> .one-light) .one-light .token.prolog, .code-editor-container:has(> .one-light) .one-light .token.doctype, .code-editor-container:has(> .one-light) .one-light .token.cdata {
+  color: #696c77;
+  font-style: italic;
+}
+.code-editor-container:has(> .one-light) .one-light .token.punctuation, .code-editor-container:has(> .one-light) .one-light .token.parameter {
+  color: #383a42;
+}
+.code-editor-container:has(> .one-light) .one-light .token.keyword, .code-editor-container:has(> .one-light) .one-light .token.atrule {
+  color: #a626a4;
+}
+.code-editor-container:has(> .one-light) .one-light .token.string, .code-editor-container:has(> .one-light) .one-light .token.char, .code-editor-container:has(> .one-light) .one-light .token.attr-value {
+  color: #407a1d;
+}
+.code-editor-container:has(> .one-light) .one-light .token.number, .code-editor-container:has(> .one-light) .one-light .token.boolean, .code-editor-container:has(> .one-light) .one-light .token.constant, .code-editor-container:has(> .one-light) .one-light .token.symbol {
+  color: #986801;
+}
+.code-editor-container:has(> .one-light) .one-light .token.function, .code-editor-container:has(> .one-light) .one-light .token.class-name, .code-editor-container:has(> .one-light) .one-light .token.builtin {
+  color: #4078a0;
+}
+.code-editor-container:has(> .one-light) .one-light .token.operator, .code-editor-container:has(> .one-light) .one-light .token.property {
+  color: #0184bc;
+}
+.code-editor-container:has(> .one-light) .one-light .token.regex, .code-editor-container:has(> .one-light) .one-light .token.important {
+  color: #986801;
+}
+
+.code-editor-container:has(> .solarized-light) {
+  background: #fdf6e3 !important;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light {
+  color: #586e75;
+  caret-color: #586e75;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.comment, .code-editor-container:has(> .solarized-light) .solarized-light .token.prolog, .code-editor-container:has(> .solarized-light) .solarized-light .token.doctype, .code-editor-container:has(> .solarized-light) .solarized-light .token.cdata {
+  color: #657b83;
+  font-style: italic;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.punctuation, .code-editor-container:has(> .solarized-light) .solarized-light .token.parameter {
+  color: #586e75;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.keyword, .code-editor-container:has(> .solarized-light) .solarized-light .token.atrule {
+  color: #6c7100;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.string, .code-editor-container:has(> .solarized-light) .solarized-light .token.char, .code-editor-container:has(> .solarized-light) .solarized-light .token.attr-value {
+  color: #087e76;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.number, .code-editor-container:has(> .solarized-light) .solarized-light .token.boolean, .code-editor-container:has(> .solarized-light) .solarized-light .token.constant, .code-editor-container:has(> .solarized-light) .solarized-light .token.symbol {
+  color: #a61761;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.function, .code-editor-container:has(> .solarized-light) .solarized-light .token.class-name, .code-editor-container:has(> .solarized-light) .solarized-light .token.builtin {
+  color: #006da5;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.operator, .code-editor-container:has(> .solarized-light) .solarized-light .token.property {
+  color: #6c7100;
+}
+.code-editor-container:has(> .solarized-light) .solarized-light .token.regex, .code-editor-container:has(> .solarized-light) .solarized-light .token.important {
+  color: #a61761;
 }
 
 .__span-mongify__ {

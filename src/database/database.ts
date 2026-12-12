@@ -13,6 +13,7 @@ import fs from "fs";
 import path from "path";
 import { IProject } from "@projectTypes/contracts";
 import { projectRoot } from "../settings/home.dir";
+import { projectSettingsColorTheme } from "./project_settings/colorTheme";
 const database = new Mongify({
   database_name: "cedros_database_admin",
 });
@@ -61,6 +62,8 @@ const createMongifyClient = async (args0: IGetMongifyCollectionsArgs) => {
 };
 
 export const databaseIPCApi = () => {
+  projectSettingsColorTheme(ipcMain);
+
   // ipcChannels.create_new_project
   ipcMain.handle(
     ipcChannels.create_new_project,

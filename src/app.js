@@ -2541,6 +2541,7 @@ var $codeEditor = class _$codeEditor extends Constructos {
   /**
    * 
    * @param {object} [elements]
+   * @param {any} [elements.class]  
    * @param {any} [elements.oninput]  
    * @param {any} [elements.style]  
    * @param {object} [options]
@@ -2568,7 +2569,7 @@ var $codeEditor = class _$codeEditor extends Constructos {
    */
   code(props) {
     return `
-  <div id="codeEditor-win-${this.identifier}" class="code-editor-container">
+  <div id="codeEditor-win-${this.identifier}" class="code-editor-container ${(props == null ? void 0 : props.class) || ""}">
     <pre       id="contentEditable-win-${this.identifier}"
       class="code-editor"
       contenteditable="true"
@@ -2681,6 +2682,7 @@ var $option = class _$option extends Constructos {
    * @param {object} elements
    * @param {any} [elements.value]  
    * @param {any} [elements.class]  
+   * @param {any} [elements.selected]  
    * @param {any} elements.content  
    * @param {object} [options]
    * @param {string} [options.identifier]
@@ -2707,7 +2709,10 @@ var $option = class _$option extends Constructos {
    */
   code(props) {
     return `
-  <option id="option-win-${this.identifier}" value="${(props == null ? void 0 : props.value) || ""}" class="${(props == null ? void 0 : props.class) || ""}">
+  <option     id="option-win-${this.identifier}"
+    value="${(props == null ? void 0 : props.value) || ""}"
+    class="${(props == null ? void 0 : props.class) || ""}"
+    selected="${(props == null ? void 0 : props.selected) || ""}">
     ${(props == null ? void 0 : props.content) || ""}
   </option>
 `;
@@ -3587,25 +3592,27 @@ var createListItem = (args0) => {
   const rightDiv = new $div({
     class: "RIGHT"
   }).create(output).ids.div;
-  mountRightSpace(args0, rightDiv);
+  const id = mountRightSpace(args0, rightDiv);
+  return { rightItemId: id };
 };
 function mountRightSpace(args0, rightDiv) {
   var _a2;
   if ((_a2 = args0.select) == null ? void 0 : _a2.enabled) {
-    createSelect({
+    const selectId = createSelect({
       onchange: args0.select.onchange,
       options: args0.select.options,
       output: rightDiv
     });
-    return;
+    return selectId;
   }
   if (args0.chevronRight !== false) {
-    new $div({
+    const chevronId = new $div({
       class: "CHEVRON-RIGHT",
       content: createIcon(ChevronRight, {
         simple: true
       })
-    }).create(rightDiv);
+    }).create(rightDiv).ids.div;
+    return chevronId;
   }
 }
 
@@ -20251,9 +20258,23 @@ var pE = [...us2, ...es2];
 
 // source-code/project/workspace/codeDiv/colorizer/colorizer.ts
 var import_prismjs = __toESM(require_prism());
-var paintCode = ({ codeEditor }) => {
+var colorThemeStorage = /* @__PURE__ */ new Map();
+var getColorTheme = async (projectId) => {
+  let res = await window.database.colorTheme.get({ projectId });
+  console.log("color theme", res);
+  return res;
+};
+var paintCode = async ({
+  codeEditor,
+  projectId
+}) => {
   const el2 = document.getElementById(codeEditor);
-  el2.classList.add("monokai");
+  const colorTheme = await getColorTheme(projectId);
+  if (colorTheme !== colorThemeStorage.get(codeEditor)) {
+    colorThemeStorage.get(codeEditor) !== "" && el2.classList.remove(colorThemeStorage.get(codeEditor));
+    colorThemeStorage.set(codeEditor, colorTheme);
+  }
+  el2.classList.add(colorTheme);
   const cursorPosition = saveCursorPosition(el2);
   const code = el2.innerText;
   const colorizedCode = import_prismjs.default.highlight(code, import_prismjs.default.languages.js, "js");
@@ -20284,7 +20305,8 @@ var formatEntireCodeWithKeyPattern = async ({
 
 // source-code/project/workspace/codeDiv/codeEditor.ts
 var addListeners = ({
-  codeEditorContentId
+  codeEditorContentId,
+  projectId
 }) => {
   document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
     if (e.repeat) return;
@@ -20301,15 +20323,32 @@ var addListeners = ({
       codeEditor: codeEditorContentId
     });
     paintCode({
-      codeEditor: codeEditorContentId
+      codeEditor: codeEditorContentId,
+      projectId
     });
   });
 };
-var createCodeEditor = ({ output }) => {
-  const codeEditor = new $codeEditor().create(output);
+var createCodeEditor = ({
+  output,
+  projectId
+}) => {
+  const codeEditor = new $codeEditor({ class: projectId }).create(output);
   const codeEditorContentId = codeEditor.ids.contentEditable;
-  addListeners({ codeEditorContentId });
+  addListeners({ codeEditorContentId, projectId });
+  paintCode({ codeEditor: codeEditorContentId, projectId });
   return codeEditorContentId;
+};
+var getAllCodeEditorFromProject = ({
+  projectId
+}) => {
+  const codeDivsIdsList = Array.from(
+    document.querySelectorAll(`.code-editor-container.${projectId}`)
+  ).map((el2) => {
+    const id = el2.id;
+    const codeEditorContent = document.querySelector(`#${id} .code-editor`).id;
+    return { containerId: id, codeEditorContentId: codeEditorContent };
+  });
+  return codeDivsIdsList;
 };
 
 // source-code/project/workspace/mongifyRenderer/mongify.coder.ts
@@ -20335,7 +20374,10 @@ var renderMongifyCodeDiv = (arg0) => {
     elementId: refreshSuggestions,
     messageText: "Update suggestions"
   });
-  const codeEditorContentId = createCodeEditor({ output });
+  const codeEditorContentId = createCodeEditor({
+    output,
+    projectId: db.projectId
+  });
   document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
     if (e.repeat) return;
     const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
@@ -20461,9 +20503,57 @@ var ProjectWorkspaceScreen = class extends Screen {
 var projectWorkspaceScreen = new ProjectWorkspaceScreen();
 
 // source-code/project/settings/settings.ts
+var colorThemeNames = [
+  {
+    label: "Monokai",
+    value: "monokai"
+  },
+  {
+    label: "Nord",
+    value: "nord"
+  },
+  {
+    label: "Darcula",
+    value: "darcula"
+  },
+  {
+    label: "One Dark",
+    value: "one-dark"
+  },
+  {
+    label: "Github Dark",
+    value: "github-dark"
+  },
+  {
+    label: "Solarized Dark",
+    value: "solarized-dark"
+  },
+  {
+    label: "Tokyo Night",
+    value: "tokyo-night"
+  },
+  {
+    label: "Nord Light",
+    value: "nord-light"
+  },
+  {
+    label: "Github Light",
+    value: "github-light"
+  },
+  {
+    label: "One Light",
+    value: "one-light"
+  },
+  {
+    label: "Solarized Light",
+    value: "solarized-light"
+  }
+];
 var ProjectSettingsScreen = class extends Screen {
   output;
-  render(projectId) {
+  projectId;
+  async render(projectId) {
+    this.projectId = projectId;
     const content = this.buildScreen({
       output: "screen",
       title: "Settings",
@@ -20471,28 +20561,39 @@ var ProjectSettingsScreen = class extends Screen {
     });
     if (content === "exists") return;
     this.output = createPanel({ output: content });
-    createListItem({
+    this.createItems();
+  }
+  createItems() {
+    this.createColorThemeItem();
+  }
+  async createColorThemeItem() {
+    const projectId = this.projectId;
+    const changeColorTheme = async () => {
+      const value = document.getElementById(listItem.rightItemId).value;
+      await window.database.colorTheme.save({
+        projectId,
+        colorThemeName: value
+      });
+      const ids = getAllCodeEditorFromProject({ projectId });
+      ids.forEach((item) => {
+        paintCode({ codeEditor: item.codeEditorContentId, projectId });
+      });
+    };
+    const setStoredColorThemeInSelect = async (selectId) => {
+      const theme = await window.database.colorTheme.get({ projectId });
+      document.getElementById(selectId).value = theme ?? "monokai";
+    };
+    const listItem = createListItem({
       label: "Code Theme",
       output: this.output,
       chevronRight: false,
       select: {
         enabled: true,
-        onchange: () => {
-          alert("teste");
-        },
-        options: [
-          {
-            label: "Monokai",
-            value: "monokai"
-          },
-          {
-            label: "Nord",
-            value: "nord"
-          }
-        ]
+        onchange: changeColorTheme,
+        options: colorThemeNames
       }
     });
-    return;
+    setStoredColorThemeInSelect(listItem.rightItemId);
   }
 };
 var projectSettingsScreen = new ProjectSettingsScreen();

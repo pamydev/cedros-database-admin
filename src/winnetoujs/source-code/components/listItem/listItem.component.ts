@@ -18,7 +18,7 @@ interface IListItem {
   };
 }
 
-export const createListItem = (args0: IListItem) => {
+export const createListItem = (args0: IListItem): { rightItemId: string } => {
   const output = new $div({
     class: `LIST-ITEM`,
     onclick: args0.onclick,
@@ -60,25 +60,28 @@ export const createListItem = (args0: IListItem) => {
     class: "RIGHT",
   }).create(output).ids.div;
 
-  mountRightSpace(args0, rightDiv);
+  const id = mountRightSpace(args0, rightDiv);
+
+  return { rightItemId: id };
 };
 
-function mountRightSpace(args0: IListItem, rightDiv: string) {
+function mountRightSpace(args0: IListItem, rightDiv: string): string {
   if (args0.select?.enabled) {
-    createSelect({
+    const selectId = createSelect({
       onchange: args0.select.onchange,
       options: args0.select.options,
       output: rightDiv,
     });
-    return;
+    return selectId;
   }
 
   if (args0.chevronRight !== false) {
-    new $div({
+    const chevronId = new $div({
       class: "CHEVRON-RIGHT",
       content: createIcon(ChevronRight, {
         simple: true,
       }),
-    }).create(rightDiv);
+    }).create(rightDiv).ids.div;
+    return chevronId;
   }
 }
