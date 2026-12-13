@@ -20352,8 +20352,10 @@ var getAllCodeEditorFromProject = ({
 };
 
 // source-code/project/workspace/mongifyRenderer/mongify.coder.ts
-var renderMongifyCodeDiv = (arg0) => {
-  const { db, panelOutput } = arg0;
+var createMongifyCodeDiv = ({
+  db,
+  panelOutput
+}) => {
   const codeDivResponse = createDefaultWindow({
     panelOutput,
     title: db.database_name,
@@ -20378,6 +20380,14 @@ var renderMongifyCodeDiv = (arg0) => {
     output,
     projectId: db.projectId
   });
+  return { codeEditorContentId, output };
+};
+var createKeyDownMongifyListeners = ({
+  codeEditorContentId,
+  panelOutput,
+  db,
+  output
+}) => {
   document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
     if (e.repeat) return;
     const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
@@ -20403,6 +20413,12 @@ var renderMongifyCodeDiv = (arg0) => {
     });
     if (enterWasPressed) return;
   });
+};
+var createKeyUpMongifyListeners = ({
+  codeEditorContentId,
+  db,
+  output
+}) => {
   document.getElementById(codeEditorContentId).addEventListener("keyup", (e) => {
     suggestions({
       e,
@@ -20411,6 +20427,24 @@ var renderMongifyCodeDiv = (arg0) => {
       databaseId: db.databaseId,
       projectId: db.projectId
     });
+  });
+};
+var renderMongifyCodeDiv = (arg0) => {
+  const { db, panelOutput } = arg0;
+  const { codeEditorContentId, output } = createMongifyCodeDiv({
+    db,
+    panelOutput
+  });
+  createKeyDownMongifyListeners({
+    codeEditorContentId,
+    db,
+    output,
+    panelOutput
+  });
+  createKeyUpMongifyListeners({
+    codeEditorContentId,
+    db,
+    output
   });
 };
 

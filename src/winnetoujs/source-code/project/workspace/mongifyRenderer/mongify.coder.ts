@@ -1,7 +1,9 @@
+import { W } from "winnetoujs";
+
 import { IDatabasesColl } from "@projectTypes/contracts";
 import { createDefaultWindow } from "../defaultWindow/defaultWindow";
-import { $buttonSecondary, $codeEditor } from "@common";
-import { printMongifyResult } from "./mongify.result";
+import { $buttonSecondary } from "@common";
+import * as mongifyResult from "./mongify.result";
 import {
   suggestions,
   suggestionSelect,
@@ -10,15 +12,15 @@ import {
 import { createIcon } from "@icons";
 import { RefreshCcw } from "lucide";
 import { updateMessageBoxWhenCursorEnterElement } from "@helpers/messageBox.helper";
-import { W } from "winnetoujs";
 import { createCodeEditor } from "../codeDiv/codeEditor";
 
-export const renderMongifyCodeDiv = (arg0: {
+const createMongifyCodeDiv = ({
+  db,
+  panelOutput,
+}: {
   db: IDatabasesColl;
   panelOutput: string;
-}) => {
-  const { db, panelOutput } = arg0;
-
+}): { codeEditorContentId: string; output: string } => {
   const codeDivResponse = createDefaultWindow({
     panelOutput: panelOutput,
     title: db.database_name,
@@ -48,11 +50,27 @@ export const renderMongifyCodeDiv = (arg0: {
     projectId: db.projectId,
   });
 
+  return { codeEditorContentId, output };
+};
+
+const createKeyDownMongifyListeners = ({
+  codeEditorContentId,
+  panelOutput,
+  db,
+  output,
+}: {
+  codeEditorContentId: string;
+  panelOutput: string;
+  db: IDatabasesColl;
+  output: string;
+}) => {
   document
     .getElementById(codeEditorContentId)
     .addEventListener("keydown", async (e) => {
       if (e.repeat) return;
+
       const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
+
       if (sendShortcut) {
         e.preventDefault();
         const command =
@@ -63,7 +81,7 @@ export const renderMongifyCodeDiv = (arg0: {
           command,
         });
 
-        printMongifyResult({
+        mongifyResult.printMongifyResult({
           panelOutput,
           result: res,
           command,
@@ -82,7 +100,17 @@ export const renderMongifyCodeDiv = (arg0: {
       // enter to select a suggestion
       if (enterWasPressed) return;
     });
+};
 
+const createKeyUpMongifyListeners = ({
+  codeEditorContentId,
+  db,
+  output,
+}: {
+  codeEditorContentId: string;
+  db: IDatabasesColl;
+  output: string;
+}) => {
   document
     .getElementById(codeEditorContentId)
     .addEventListener("keyup", (e) => {
@@ -94,4 +122,29 @@ export const renderMongifyCodeDiv = (arg0: {
         projectId: db.projectId,
       });
     });
+};
+
+export const renderMongifyCodeDiv = (arg0: {
+  db: IDatabasesColl;
+  panelOutput: string;
+}) => {
+  const { db, panelOutput } = arg0;
+
+  const { codeEditorContentId, output } = createMongifyCodeDiv({
+    db,
+    panelOutput,
+  });
+
+  createKeyDownMongifyListeners({
+    codeEditorContentId,
+    db,
+    output,
+    panelOutput,
+  });
+
+  createKeyUpMongifyListeners({
+    codeEditorContentId,
+    db,
+    output,
+  });
 };
