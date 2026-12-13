@@ -68,10 +68,7 @@ const createKeyDownMongifyListeners = ({
     .getElementById(codeEditorContentId)
     .addEventListener("keydown", async (e) => {
       if (e.repeat) return;
-
-      const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
-
-      if (sendShortcut) {
+      const sendMongifyCommand = async () => {
         e.preventDefault();
         const command =
           document.getElementById(codeEditorContentId).textContent;
@@ -80,25 +77,26 @@ const createKeyDownMongifyListeners = ({
           databaseId: db.databaseId,
           command,
         });
-
         mongifyResult.printMongifyResult({
           panelOutput,
           result: res,
           command,
         });
+      };
+      const selectSuggestionInSuggestionsModal = () => {
+        const enterWasPressed = suggestionSelect({
+          e,
+          codeEditor: codeEditorContentId,
+          output,
+        });
 
-        return;
-      }
-
-      const enterWasPressed = suggestionSelect({
-        e,
-        codeEditor: codeEditorContentId,
-        output,
-      });
-
-      // to not add tab when user clicks
-      // enter to select a suggestion
-      if (enterWasPressed) return;
+        // to not add tab when user clicks
+        // enter to select a suggestion
+        // if (enterWasPressed) return;
+      };
+      const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
+      if (sendShortcut) return sendMongifyCommand();
+      return selectSuggestionInSuggestionsModal();
     });
 };
 

@@ -20390,8 +20390,7 @@ var createKeyDownMongifyListeners = ({
 }) => {
   document.getElementById(codeEditorContentId).addEventListener("keydown", async (e) => {
     if (e.repeat) return;
-    const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
-    if (sendShortcut) {
+    const sendMongifyCommand = async () => {
       e.preventDefault();
       const command = document.getElementById(codeEditorContentId).textContent;
       const res = await window.database.mongify.sendQuery({
@@ -20404,14 +20403,17 @@ var createKeyDownMongifyListeners = ({
         result: res,
         command
       });
-      return;
-    }
-    const enterWasPressed = suggestionSelect({
-      e,
-      codeEditor: codeEditorContentId,
-      output
-    });
-    if (enterWasPressed) return;
+    };
+    const selectSuggestionInSuggestionsModal = () => {
+      const enterWasPressed = suggestionSelect({
+        e,
+        codeEditor: codeEditorContentId,
+        output
+      });
+    };
+    const sendShortcut = e.key === "Enter" && (e.metaKey || e.ctrlKey);
+    if (sendShortcut) return sendMongifyCommand();
+    return selectSuggestionInSuggestionsModal();
   });
 };
 var createKeyUpMongifyListeners = ({
