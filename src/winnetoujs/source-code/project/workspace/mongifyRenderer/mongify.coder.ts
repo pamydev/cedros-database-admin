@@ -4,11 +4,9 @@ import { IDatabasesColl } from "@projectTypes/contracts";
 import { createDefaultWindow } from "../defaultWindow/defaultWindow";
 import { $buttonSecondary } from "@common";
 import * as mongifyResult from "./mongify.result";
-import {
-  showSuggestionBoxWhenTextMatch,
-  suggestionNavigationWithUpAndDown,
-} from "../suggestions/suggestions";
-import { wipeCollectionsList } from "../suggestions/suggestions.backup";
+import { showSuggestionBoxWhenTextMatch } from "../codeDiv/suggestions/suggestions";
+import { suggestionNavigationWithUpAndDown } from "../codeDiv/suggestions/suggestions.navigate";
+import { wipeCollectionsList } from "../codeDiv/suggestions/suggestions.backup";
 import { createIcon } from "@icons";
 import { RefreshCcw } from "lucide";
 import { updateMessageBoxWhenCursorEnterElement } from "@helpers/messageBox.helper";
@@ -106,7 +104,7 @@ const createKeyDownMongifyListeners = ({
         });
       };
       const selectSuggestionInSuggestionsModal = () => {
-        const enterWasPressed = suggestionNavigationWithUpAndDown({
+        const wasEnterPressed = suggestionNavigationWithUpAndDown({
           e,
           codeEditor: codeEditorContentId,
           output,

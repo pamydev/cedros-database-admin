@@ -1,8 +1,8 @@
-import { mongify } from "../mongifyRenderer/mongify.suggestions";
+import { mongify } from "../../mongifyRenderer/mongify.suggestions";
 import { createIcon } from "@icons";
 import { $div } from "@common";
 import { Box, CornerDownLeft } from "lucide";
-import { setCursorPositionInEndOfLine } from "../codeDiv/cursor";
+import { setCursorPositionInEndOfLine } from "../cursor";
 import { fieldsSuggestionsModel } from "./fields.suggestions";
 
 const getCursorPosition = () => {

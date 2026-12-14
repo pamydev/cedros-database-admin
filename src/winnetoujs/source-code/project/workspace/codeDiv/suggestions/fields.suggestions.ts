@@ -1,4 +1,4 @@
-import { params } from "../mongifyRenderer/params";
+import { params } from "../../mongifyRenderer/params";
 
 class FieldsSuggestions {
   private regex = {

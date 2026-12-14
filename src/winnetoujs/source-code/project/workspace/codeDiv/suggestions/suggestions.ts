@@ -1,9 +1,8 @@
 import { $div } from "@common";
 import { createIcon } from "@icons";
 import { Box, CornerDownLeft } from "lucide";
-import { fieldsSuggestionsModel } from "./fields.suggestions";
-import { setCursorPositionInEndOfLine } from "../codeDiv/cursor";
-
+import { state } from "./suggestions.state";
+import { removeSuggestionsBox } from "./suggestions.remove";
 // >> start of foreign functions
 let collectionsList = new Map<string, string[]>();
 const getCollectionsList = async (args0: {
@@ -62,8 +61,6 @@ const getCursorPosition = () => {
 };
 // << end of foreign functions
 
-let IsSuggestionsVisible: boolean = false;
-
 const isUpOrDownPressed = (key: string) => {
   return key === "ArrowDown" || key === "ArrowUp";
 };
@@ -87,11 +84,6 @@ const filterSuggestionsToTypedText = (
   });
 };
 
-const removeSuggestionsBox = () => {
-  document.getElementById("div-win-suggestion-box")?.remove();
-  IsSuggestionsVisible = false;
-};
-
 interface ICursorPosition {
   left: number;
   bottom: number;
@@ -107,24 +99,21 @@ const createSuggestionsBox = (arg0: {
     },
     { identifier: "suggestion-box" },
   ).create(arg0.output).ids.div;
-  IsSuggestionsVisible = true;
+  state.isSuggestionsBoxVisible = true;
   return suggestionBoxId;
 };
 
-let position = 0;
-let selectedPosition = 0;
-let totalItems = 0;
 const addSuggestionItem = (args0: {
   method: string;
   output: string;
   type: "method" | "collection" | "function" | "field";
 }) => {
   const item = new $div({
-    class: `__suggestion-item ${selectedPosition === position ? "__selected__" : ""}`,
-    data: `data-position="${position}" data-content="${args0.method}" data-type="${args0.type}"`,
+    class: `__suggestion-item ${state.selectedPosition === state.position ? "__selected__" : ""}`,
+    data: `data-position="${state.position}" data-content="${args0.method}" data-type="${args0.type}"`,
   }).create(args0.output).ids.div;
 
-  position++;
+  state.position++;
 
   const left = new $div({
     class: "__left",
@@ -153,12 +142,6 @@ const addSuggestionItem = (args0: {
     class: "__enterIcon",
     content: createIcon(CornerDownLeft, { simple: true }),
   }).create(right);
-};
-
-const removeSelectedFromAllItems = () => {
-  document.querySelectorAll(".__suggestion-item").forEach((el) => {
-    document.getElementById(el.id).classList.remove("__selected__");
-  });
 };
 
 // =================
@@ -207,8 +190,8 @@ export async function showSuggestionBoxWhenTextMatch(arg0: {
     output: arg0.output,
   });
 
-  position = 0;
-  selectedPosition = 0;
+  state.position = 0;
+  state.selectedPosition = 0;
   suggestionsFiltered.forEach((method) =>
     addSuggestionItem({
       method,
@@ -217,110 +200,3 @@ export async function showSuggestionBoxWhenTextMatch(arg0: {
     }),
   );
 }
-
-export const suggestionNavigationWithUpAndDown = (arg0: {
-  e: KeyboardEvent;
-  codeEditor: string;
-  output: string;
-}): boolean => {
-  let wasEnterPressed = false;
-  if (!IsSuggestionsVisible) return wasEnterPressed;
-  const key = arg0.e.key;
-  if (key === "ArrowDown") {
-    arg0.e.preventDefault();
-    if (selectedPosition + 1 === totalItems) return wasEnterPressed;
-    selectedPosition++;
-    removeSelectedFromAllItems();
-    const selectedEl = document
-      .querySelector(`[data-position="${selectedPosition}"]`)
-      .classList.add("__selected__");
-  }
-
-  if (key === "ArrowUp") {
-    arg0.e.preventDefault();
-    if (selectedPosition === 0) return;
-    selectedPosition--;
-    removeSelectedFromAllItems();
-    const selectedEl = document
-      .querySelector(`[data-position="${selectedPosition}"]`)
-      .classList.add("__selected__");
-  }
-
-  if (key === "Enter") {
-    wasEnterPressed = true;
-    arg0.e.preventDefault();
-    arg0.e.stopPropagation();
-    const selectedEl = document.querySelector(
-      `[data-position="${selectedPosition}"]`,
-    ) as HTMLElement;
-    const content = selectedEl.dataset.content;
-    const type: "method" | "collection" | "function" | "field" = selectedEl
-      .dataset.type as "method" | "collection" | "function" | "field";
-
-    const editor = document.getElementById(arg0.codeEditor) as HTMLElement;
-
-    switch (true) {
-      case type === "method":
-        const text = editor.innerText;
-        const regex = /(.*db\.)/s;
-        text.replace(regex, (completeMatch, g1) => {
-          console.log(
-            JSON.stringify(
-              { text, completeMatch, g1, content, return: `${g1}${content}("` },
-              null,
-              2,
-            ),
-          );
-          editor.innerText = `${g1}${content}("`;
-          return `${g1}${content}("`;
-        });
-        break;
-
-      case type === "collection":
-        (() => {
-          const text = editor.innerText;
-          const regex = /(db\.getCollection\(\")([^.]+)/;
-          const match = text.match(regex);
-          const toBeReplaced = match?.[1];
-          if (toBeReplaced === "" || !toBeReplaced) {
-            editor.innerText = `db.getCollection("${content}")`;
-          } else {
-            editor.innerText =
-              text.replace(
-                regex,
-                (completeMatch, group1, group2) => `${group1}${content}`,
-              ) + '")';
-          }
-        })();
-        break;
-
-      case type === "function":
-        (() => {
-          const text = editor.innerText;
-          const functionRegex = /(db\.[^.]+\.)(.*)/;
-          const match = text.match(functionRegex);
-          const toBeReplaced = match?.[1] || "";
-          if (toBeReplaced === "" || !toBeReplaced) {
-            editor.innerText = text + content + "(";
-          } else {
-            editor.innerText = text.replace(
-              functionRegex,
-              (completeMatch, group1, group2) => `${group1}${content}(`,
-            );
-          }
-        })();
-        break;
-
-      case type === "field":
-        fieldsSuggestionsModel.selectSuggestion({
-          content,
-          editor,
-        });
-        break;
-    }
-
-    setCursorPositionInEndOfLine(editor);
-    removeSuggestionsBox();
-    return wasEnterPressed;
-  }
-};
