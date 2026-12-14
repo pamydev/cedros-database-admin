@@ -1,4 +1,4 @@
-import { mongify } from "./mongify.suggestions";
+import { mongify } from "../mongifyRenderer/mongify.suggestions";
 import { createIcon } from "@icons";
 import { $div } from "@common";
 import { Box, CornerDownLeft } from "lucide";
@@ -48,15 +48,6 @@ let selectedPosition = 0;
 let totalItems = 0;
 let suggestionsIsVisible = false;
 let collectionsList = new Map<string, string[]>();
-
-export const wipeCollectionsList = (arg0: {
-  projectId: string;
-  databaseId: string;
-}) => {
-  const identifier = `${arg0.projectId}-${arg0.databaseId}`;
-  collectionsList.delete(identifier);
-  return true;
-};
 
 const getCollectionsList = async (args0: {
   projectId: string;
@@ -116,10 +107,30 @@ const addSuggestionItem = (args0: {
   }).create(right);
 };
 
+const removeSuggestionBox = () => {
+  document.getElementById("div-win-suggestion-box")?.remove();
+  suggestionsIsVisible = false;
+};
+
 const removeSelectedFromAllItems = () => {
   document.querySelectorAll(".__suggestion-item").forEach((el) => {
     document.getElementById(el.id).classList.remove("__selected__");
   });
+};
+
+const isUpOrDownPressed = (key: string) => {
+  return key === "ArrowDown" || key === "ArrowUp";
+};
+
+// ====================================
+
+export const wipeCollectionsList = (arg0: {
+  projectId: string;
+  databaseId: string;
+}) => {
+  const identifier = `${arg0.projectId}-${arg0.databaseId}`;
+  collectionsList.delete(identifier);
+  return true;
 };
 
 export const suggestionSelect = (args0: {
@@ -229,7 +240,7 @@ export const suggestionSelect = (args0: {
   }
 };
 
-export const suggestions = async (args0: {
+export const showSuggestionBoxWhenTextMatch = async (args0: {
   e: KeyboardEvent;
   codeEditor: string;
   output: string;
@@ -238,7 +249,7 @@ export const suggestions = async (args0: {
 }) => {
   const key = args0.e.key;
 
-  if (key === "ArrowDown" || key === "ArrowUp") return;
+  if (isUpOrDownPressed(key)) return;
 
   const { codeEditor, output } = args0;
   const codeEditorElement = document.getElementById(codeEditor);
@@ -333,9 +344,4 @@ export const suggestions = async (args0: {
   if (suggestionsAvailable.length === 0) {
     removeSuggestionBox();
   }
-};
-
-const removeSuggestionBox = () => {
-  document.getElementById("div-win-suggestion-box")?.remove();
-  suggestionsIsVisible = false;
 };

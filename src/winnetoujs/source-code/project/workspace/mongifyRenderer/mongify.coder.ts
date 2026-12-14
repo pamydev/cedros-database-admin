@@ -5,10 +5,10 @@ import { createDefaultWindow } from "../defaultWindow/defaultWindow";
 import { $buttonSecondary } from "@common";
 import * as mongifyResult from "./mongify.result";
 import {
-  suggestions,
-  suggestionSelect,
-  wipeCollectionsList,
-} from "./suggestions";
+  showSuggestionBoxWhenTextMatch,
+  suggestionNavigationWithUpAndDown,
+} from "../suggestions/suggestions";
+import { wipeCollectionsList } from "../suggestions/suggestions.backup";
 import { createIcon } from "@icons";
 import { RefreshCcw } from "lucide";
 import { updateMessageBoxWhenCursorEnterElement } from "@helpers/messageBox.helper";
@@ -53,6 +53,28 @@ const createMongifyCodeDiv = ({
   return { codeEditorContentId, output };
 };
 
+const createKeyUpMongifyListeners = ({
+  codeEditorContentId,
+  db,
+  output,
+}: {
+  codeEditorContentId: string;
+  db: IDatabasesColl;
+  output: string;
+}) => {
+  document
+    .getElementById(codeEditorContentId)
+    .addEventListener("keyup", (e) => {
+      showSuggestionBoxWhenTextMatch({
+        e,
+        codeEditor: codeEditorContentId,
+        output,
+        databaseId: db.databaseId,
+        projectId: db.projectId,
+      });
+    });
+};
+
 const createKeyDownMongifyListeners = ({
   codeEditorContentId,
   panelOutput,
@@ -84,7 +106,7 @@ const createKeyDownMongifyListeners = ({
         });
       };
       const selectSuggestionInSuggestionsModal = () => {
-        const enterWasPressed = suggestionSelect({
+        const enterWasPressed = suggestionNavigationWithUpAndDown({
           e,
           codeEditor: codeEditorContentId,
           output,
@@ -100,28 +122,6 @@ const createKeyDownMongifyListeners = ({
     });
 };
 
-const createKeyUpMongifyListeners = ({
-  codeEditorContentId,
-  db,
-  output,
-}: {
-  codeEditorContentId: string;
-  db: IDatabasesColl;
-  output: string;
-}) => {
-  document
-    .getElementById(codeEditorContentId)
-    .addEventListener("keyup", (e) => {
-      suggestions({
-        e,
-        codeEditor: codeEditorContentId,
-        output,
-        databaseId: db.databaseId,
-        projectId: db.projectId,
-      });
-    });
-};
-
 export const renderMongifyCodeDiv = (arg0: {
   db: IDatabasesColl;
   panelOutput: string;
@@ -133,16 +133,16 @@ export const renderMongifyCodeDiv = (arg0: {
     panelOutput,
   });
 
+  createKeyUpMongifyListeners({
+    codeEditorContentId,
+    db,
+    output,
+  });
+
   createKeyDownMongifyListeners({
     codeEditorContentId,
     db,
     output,
     panelOutput,
-  });
-
-  createKeyUpMongifyListeners({
-    codeEditorContentId,
-    db,
-    output,
   });
 };

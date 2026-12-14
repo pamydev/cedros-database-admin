@@ -4369,119 +4369,13 @@ var printMongifyResult = (arg0) => {
   printJson();
 };
 
-// source-code/project/workspace/mongifyRenderer/mongify.suggestions.ts
-var mongify = {
-  methods: [
-    "listCollections",
-    "createCollection",
-    "getCollection",
-    "deleteCollection"
-  ],
-  getCollectionFunctions: [
-    "find",
-    "findOne",
-    "insert",
-    "insertMany",
-    "update",
-    "delete"
-  ]
-};
-
-// source-code/project/workspace/codeDiv/cursor.ts
-var saveCursorPosition = (textEl) => {
-  const selection = window.getSelection();
-  if (!selection || selection.rangeCount === 0) {
-    return null;
-  }
-  const currentRange = selection.getRangeAt(0);
-  if (!textEl.contains(currentRange.startContainer) || !textEl.contains(currentRange.endContainer)) {
-    return null;
-  }
-  const startRange = document.createRange();
-  startRange.selectNodeContents(textEl);
-  startRange.setEnd(currentRange.startContainer, currentRange.startOffset);
-  const endRange = document.createRange();
-  endRange.selectNodeContents(textEl);
-  endRange.setEnd(currentRange.endContainer, currentRange.endOffset);
-  return {
-    start: startRange.toString().length,
-    end: endRange.toString().length
-  };
-};
-var restoreCursorPosition = (textEl, position2) => {
-  if (!position2) return;
-  const findPosition = (targetOffset) => {
-    var _a2;
-    const walker = document.createTreeWalker(textEl, NodeFilter.SHOW_TEXT);
-    let currentOffset = 0;
-    let node = walker.nextNode();
-    while (node) {
-      const nodeLength = ((_a2 = node.textContent) == null ? void 0 : _a2.length) ?? 0;
-      if (targetOffset <= currentOffset + nodeLength) {
-        return {
-          node,
-          offset: targetOffset - currentOffset
-        };
-      }
-      currentOffset += nodeLength;
-      node = walker.nextNode();
-    }
-    return {
-      node: textEl,
-      offset: textEl.childNodes.length
-    };
-  };
-  const start = findPosition(position2.start);
-  const end = findPosition(position2.end);
-  const range = document.createRange();
-  range.setStart(start.node, start.offset);
-  range.setEnd(end.node, end.offset);
-  const selection = window.getSelection();
-  textEl.focus();
-  selection == null ? void 0 : selection.removeAllRanges();
-  selection == null ? void 0 : selection.addRange(range);
-};
-var setCursorPositionInEndOfLine = (textEl) => {
-  const range = document.createRange();
-  range.selectNodeContents(textEl);
-  range.collapse(false);
-  const selection = window.getSelection();
-  selection == null ? void 0 : selection.removeAllRanges();
-  selection == null ? void 0 : selection.addRange(range);
-  textEl.focus();
-};
-function getNextCharacter(codeEditor) {
-  const selection = window.getSelection();
-  if (!selection || !selection.rangeCount) return "";
-  const range = selection.getRangeAt(0).cloneRange();
-  range.collapse(false);
-  range.setEnd(codeEditor, codeEditor.childNodes.length);
-  return range.toString().charAt(0);
-}
-function insertCharacterAtCursorPoint({
-  withoutPressedKey,
-  event,
-  newCharacter,
-  customCaretPosition
-}) {
-  event.preventDefault();
-  const selection = window.getSelection();
-  if (!selection || !selection.rangeCount) return;
-  const range = selection.getRangeAt(0);
-  range.deleteContents();
-  const textNode = withoutPressedKey ? document.createTextNode(newCharacter) : document.createTextNode(event.key + newCharacter);
-  range.insertNode(textNode);
-  range.setStart(textNode, customCaretPosition ?? 1);
-  range.collapse(true);
-}
-
 // source-code/project/workspace/mongifyRenderer/params.ts
 var Params = class {
   tabCount = 0;
 };
 var params = new Params();
 
-// source-code/project/workspace/mongifyRenderer/fields.suggestions.ts
+// source-code/project/workspace/suggestions/fields.suggestions.ts
 var FieldsSuggestions = class {
   regex = {
     trigger: /db\.getCollection\(".+"\)\.find\({[\s\n\t]+/,
@@ -4578,7 +4472,107 @@ var FieldsSuggestions = class {
 };
 var fieldsSuggestionsModel = new FieldsSuggestions();
 
-// source-code/project/workspace/mongifyRenderer/suggestions.ts
+// source-code/project/workspace/codeDiv/cursor.ts
+var saveCursorPosition = (textEl) => {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0) {
+    return null;
+  }
+  const currentRange = selection.getRangeAt(0);
+  if (!textEl.contains(currentRange.startContainer) || !textEl.contains(currentRange.endContainer)) {
+    return null;
+  }
+  const startRange = document.createRange();
+  startRange.selectNodeContents(textEl);
+  startRange.setEnd(currentRange.startContainer, currentRange.startOffset);
+  const endRange = document.createRange();
+  endRange.selectNodeContents(textEl);
+  endRange.setEnd(currentRange.endContainer, currentRange.endOffset);
+  return {
+    start: startRange.toString().length,
+    end: endRange.toString().length
+  };
+};
+var restoreCursorPosition = (textEl, position2) => {
+  if (!position2) return;
+  const findPosition = (targetOffset) => {
+    var _a2;
+    const walker = document.createTreeWalker(textEl, NodeFilter.SHOW_TEXT);
+    let currentOffset = 0;
+    let node = walker.nextNode();
+    while (node) {
+      const nodeLength = ((_a2 = node.textContent) == null ? void 0 : _a2.length) ?? 0;
+      if (targetOffset <= currentOffset + nodeLength) {
+        return {
+          node,
+          offset: targetOffset - currentOffset
+        };
+      }
+      currentOffset += nodeLength;
+      node = walker.nextNode();
+    }
+    return {
+      node: textEl,
+      offset: textEl.childNodes.length
+    };
+  };
+  const start = findPosition(position2.start);
+  const end = findPosition(position2.end);
+  const range = document.createRange();
+  range.setStart(start.node, start.offset);
+  range.setEnd(end.node, end.offset);
+  const selection = window.getSelection();
+  textEl.focus();
+  selection == null ? void 0 : selection.removeAllRanges();
+  selection == null ? void 0 : selection.addRange(range);
+};
+var setCursorPositionInEndOfLine = (textEl) => {
+  const range = document.createRange();
+  range.selectNodeContents(textEl);
+  range.collapse(false);
+  const selection = window.getSelection();
+  selection == null ? void 0 : selection.removeAllRanges();
+  selection == null ? void 0 : selection.addRange(range);
+  textEl.focus();
+};
+function getNextCharacter(codeEditor) {
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return "";
+  const range = selection.getRangeAt(0).cloneRange();
+  range.collapse(false);
+  range.setEnd(codeEditor, codeEditor.childNodes.length);
+  return range.toString().charAt(0);
+}
+function insertCharacterAtCursorPoint({
+  withoutPressedKey,
+  event,
+  newCharacter,
+  customCaretPosition
+}) {
+  event.preventDefault();
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return;
+  const range = selection.getRangeAt(0);
+  range.deleteContents();
+  const textNode = withoutPressedKey ? document.createTextNode(newCharacter) : document.createTextNode(event.key + newCharacter);
+  range.insertNode(textNode);
+  range.setStart(textNode, customCaretPosition ?? 1);
+  range.collapse(true);
+}
+
+// source-code/project/workspace/suggestions/suggestions.ts
+var collectionsList = /* @__PURE__ */ new Map();
+var getCollectionsList = async (args0) => {
+  const identifier = `${args0.projectId}-${args0.databaseId}`;
+  if (collectionsList.has(identifier)) return collectionsList.get(identifier);
+  let res = await window.database.mongify.sendQuery({
+    command: "db.listCollections()",
+    databaseId: args0.databaseId,
+    projectId: args0.projectId
+  });
+  collectionsList.set(identifier, res);
+  return res;
+};
 var getCursorPosition = () => {
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) {
@@ -4605,27 +4599,40 @@ var getCursorPosition = () => {
     bottom: markerRect.bottom + 4
   };
 };
+var IsSuggestionsVisible = false;
+var isUpOrDownPressed = (key) => {
+  return key === "ArrowDown" || key === "ArrowUp";
+};
+var getExternalSuggestionsData = async (arg0) => {
+  return await getCollectionsList({
+    databaseId: arg0.databaseId,
+    projectId: arg0.projectId
+  });
+};
+var filterSuggestionsToTypedText = (externalDataToFilter, typedText) => {
+  return externalDataToFilter.filter((strInArray) => {
+    return strInArray.startsWith(typedText) || typedText === "";
+  });
+};
+var removeSuggestionsBox = () => {
+  var _a2;
+  (_a2 = document.getElementById("div-win-suggestion-box")) == null ? void 0 : _a2.remove();
+  IsSuggestionsVisible = false;
+};
+var createSuggestionsBox = (arg0) => {
+  const suggestionBoxId = new $div(
+    {
+      style: `top:${arg0.cursorPosition.bottom}px;left:${arg0.cursorPosition.left}px;`,
+      class: `suggestion-box`
+    },
+    { identifier: "suggestion-box" }
+  ).create(arg0.output).ids.div;
+  IsSuggestionsVisible = true;
+  return suggestionBoxId;
+};
 var position = 0;
 var selectedPosition = 0;
 var totalItems = 0;
-var suggestionsIsVisible = false;
-var collectionsList = /* @__PURE__ */ new Map();
-var wipeCollectionsList = (arg0) => {
-  const identifier = `${arg0.projectId}-${arg0.databaseId}`;
-  collectionsList.delete(identifier);
-  return true;
-};
-var getCollectionsList = async (args0) => {
-  const identifier = `${args0.projectId}-${args0.databaseId}`;
-  if (collectionsList.has(identifier)) return collectionsList.get(identifier);
-  let res = await window.database.mongify.sendQuery({
-    command: "db.listCollections()",
-    databaseId: args0.databaseId,
-    projectId: args0.projectId
-  });
-  collectionsList.set(identifier, res);
-  return res;
-};
 var addSuggestionItem = (args0) => {
   const item = new $div({
     class: `__suggestion-item ${selectedPosition === position ? "__selected__" : ""}`,
@@ -4660,34 +4667,76 @@ var removeSelectedFromAllItems = () => {
     document.getElementById(el2.id).classList.remove("__selected__");
   });
 };
-var suggestionSelect = (args0) => {
-  let enterPressed = false;
-  if (!suggestionsIsVisible) return enterPressed;
-  const key = args0.e.key;
+async function showSuggestionBoxWhenTextMatch(arg0) {
+  var _a2, _b, _c2;
+  const key = arg0.e.key;
+  if (isUpOrDownPressed(key)) return;
+  const currentTextInEditor = (_a2 = document.getElementById(
+    arg0.codeEditor
+  )) == null ? void 0 : _a2.innerText;
+  if (!currentTextInEditor) return false;
+  const patternToTrigger = /db\.getCollection\(\"/;
+  const patternToGetKeyText = /db\.getCollection\(\"([^.]+)/;
+  const keyText = ((_b = currentTextInEditor.match(patternToGetKeyText)) == null ? void 0 : _b[1]) || "";
+  const typeToShowInSuggestionBox = "collection";
+  let suggestionsFiltered = [];
+  if (((_c2 = currentTextInEditor.match(patternToTrigger)) == null ? void 0 : _c2.length) > 0) {
+    const externalSuggestionsData = await getExternalSuggestionsData({
+      databaseId: arg0.databaseId,
+      projectId: arg0.projectId
+    });
+    suggestionsFiltered = filterSuggestionsToTypedText(
+      externalSuggestionsData,
+      keyText
+    );
+  }
+  if (suggestionsFiltered.length === 0) {
+    removeSuggestionsBox();
+    return false;
+  }
+  const cursorPosition = getCursorPosition();
+  const suggestionBox = createSuggestionsBox({
+    cursorPosition,
+    output: arg0.output
+  });
+  position = 0;
+  selectedPosition = 0;
+  suggestionsFiltered.forEach(
+    (method) => addSuggestionItem({
+      method,
+      output: suggestionBox,
+      type: typeToShowInSuggestionBox
+    })
+  );
+}
+var suggestionNavigationWithUpAndDown = (arg0) => {
+  let wasEnterPressed = false;
+  if (!IsSuggestionsVisible) return wasEnterPressed;
+  const key = arg0.e.key;
   if (key === "ArrowDown") {
-    args0.e.preventDefault();
-    if (selectedPosition + 1 === totalItems) return;
+    arg0.e.preventDefault();
+    if (selectedPosition + 1 === totalItems) return wasEnterPressed;
     selectedPosition++;
     removeSelectedFromAllItems();
     const selectedEl = document.querySelector(`[data-position="${selectedPosition}"]`).classList.add("__selected__");
   }
   if (key === "ArrowUp") {
-    args0.e.preventDefault();
+    arg0.e.preventDefault();
     if (selectedPosition === 0) return;
     selectedPosition--;
     removeSelectedFromAllItems();
     const selectedEl = document.querySelector(`[data-position="${selectedPosition}"]`).classList.add("__selected__");
   }
   if (key === "Enter") {
-    enterPressed = true;
-    args0.e.preventDefault();
-    args0.e.stopPropagation();
+    wasEnterPressed = true;
+    arg0.e.preventDefault();
+    arg0.e.stopPropagation();
     const selectedEl = document.querySelector(
       `[data-position="${selectedPosition}"]`
     );
     const content = selectedEl.dataset.content;
     const type = selectedEl.dataset.type;
-    const editor = document.getElementById(args0.codeEditor);
+    const editor = document.getElementById(arg0.codeEditor);
     switch (true) {
       case type === "method":
         const text = editor.innerText;
@@ -4744,89 +4793,17 @@ var suggestionSelect = (args0) => {
         break;
     }
     setCursorPositionInEndOfLine(editor);
-    removeSuggestionBox();
-    return enterPressed;
+    removeSuggestionsBox();
+    return wasEnterPressed;
   }
 };
-var suggestions = async (args0) => {
-  var _a2, _b, _c2, _d;
-  const key = args0.e.key;
-  if (key === "ArrowDown" || key === "ArrowUp") return;
-  const { codeEditor, output } = args0;
-  const codeEditorElement = document.getElementById(codeEditor);
-  const text = codeEditorElement.innerText;
-  const regExPreFunction = /db\.[^.]+\./;
-  const regExFunction = /db\.[^.]+\.(.+)/;
-  const functionText = ((_a2 = text.match(regExFunction)) == null ? void 0 : _a2[1]) || "";
-  const getCollectionPreRegex = /db\.getCollection\(\"/;
-  const getCollectionRegex = /db\.getCollection\(\"([^.]+)/;
-  const getCollectionText = ((_b = text.match(getCollectionRegex)) == null ? void 0 : _b[1]) || "";
-  let collections;
-  let command = text.split("db.")[1];
-  if (command == null ? void 0 : command.endsWith("\n")) {
-    command = command.slice(0, -1);
-  }
-  let suggestionsAvailable = [];
-  let type;
-  switch (true) {
-    case fieldsSuggestionsModel.trigger({ text }):
-      type = "field";
-      suggestionsAvailable = await fieldsSuggestionsModel.filterSuggestions({
-        databaseId: args0.databaseId,
-        projectId: args0.projectId,
-        text
-      });
-      break;
-    case ((_c2 = text.match(regExPreFunction)) == null ? void 0 : _c2.length) > 0:
-      type = "function";
-      suggestionsAvailable = mongify.getCollectionFunctions.filter((method) => {
-        if (method.startsWith(functionText) || functionText === "") return true;
-        return false;
-      });
-      break;
-    case ((_d = text.match(getCollectionPreRegex)) == null ? void 0 : _d.length) > 0:
-      type = "collection";
-      collections = await getCollectionsList({
-        databaseId: args0.databaseId,
-        projectId: args0.projectId
-      });
-      suggestionsAvailable = collections.filter(
-        (coll) => coll.startsWith(getCollectionText) || getCollectionText === ""
-      );
-      break;
-    default:
-      type = "method";
-      suggestionsAvailable = mongify.methods.filter((method) => {
-        if (method.startsWith(command) || command === "") return true;
-        return false;
-      });
-      break;
-  }
-  totalItems = suggestionsAvailable.length;
-  await new Promise((resolve) => setTimeout(resolve, 100));
-  const cursorPosition = getCursorPosition();
-  removeSuggestionBox();
-  suggestionsIsVisible = true;
-  const suggestionBox = new $div(
-    {
-      style: `top:${cursorPosition.bottom}px;left:${cursorPosition.left}px;`,
-      class: "suggestion-box"
-    },
-    { identifier: "suggestion-box" }
-  ).create(output).ids.div;
-  position = 0;
-  selectedPosition = 0;
-  suggestionsAvailable.forEach(
-    (method) => addSuggestionItem({ method, output: suggestionBox, type })
-  );
-  if (suggestionsAvailable.length === 0) {
-    removeSuggestionBox();
-  }
-};
-var removeSuggestionBox = () => {
-  var _a2;
-  (_a2 = document.getElementById("div-win-suggestion-box")) == null ? void 0 : _a2.remove();
-  suggestionsIsVisible = false;
+
+// source-code/project/workspace/suggestions/suggestions.backup.ts
+var collectionsList2 = /* @__PURE__ */ new Map();
+var wipeCollectionsList = (arg0) => {
+  const identifier = `${arg0.projectId}-${arg0.databaseId}`;
+  collectionsList2.delete(identifier);
+  return true;
 };
 
 // source-code/project/workspace/codeDiv/formatter/formatter.helper.ts
@@ -20382,6 +20359,21 @@ var createMongifyCodeDiv = ({
   });
   return { codeEditorContentId, output };
 };
+var createKeyUpMongifyListeners = ({
+  codeEditorContentId,
+  db,
+  output
+}) => {
+  document.getElementById(codeEditorContentId).addEventListener("keyup", (e) => {
+    showSuggestionBoxWhenTextMatch({
+      e,
+      codeEditor: codeEditorContentId,
+      output,
+      databaseId: db.databaseId,
+      projectId: db.projectId
+    });
+  });
+};
 var createKeyDownMongifyListeners = ({
   codeEditorContentId,
   panelOutput,
@@ -20405,7 +20397,7 @@ var createKeyDownMongifyListeners = ({
       });
     };
     const selectSuggestionInSuggestionsModal = () => {
-      const enterWasPressed = suggestionSelect({
+      const enterWasPressed = suggestionNavigationWithUpAndDown({
         e,
         codeEditor: codeEditorContentId,
         output
@@ -20416,37 +20408,22 @@ var createKeyDownMongifyListeners = ({
     return selectSuggestionInSuggestionsModal();
   });
 };
-var createKeyUpMongifyListeners = ({
-  codeEditorContentId,
-  db,
-  output
-}) => {
-  document.getElementById(codeEditorContentId).addEventListener("keyup", (e) => {
-    suggestions({
-      e,
-      codeEditor: codeEditorContentId,
-      output,
-      databaseId: db.databaseId,
-      projectId: db.projectId
-    });
-  });
-};
 var renderMongifyCodeDiv = (arg0) => {
   const { db, panelOutput } = arg0;
   const { codeEditorContentId, output } = createMongifyCodeDiv({
     db,
     panelOutput
   });
+  createKeyUpMongifyListeners({
+    codeEditorContentId,
+    db,
+    output
+  });
   createKeyDownMongifyListeners({
     codeEditorContentId,
     db,
     output,
     panelOutput
-  });
-  createKeyUpMongifyListeners({
-    codeEditorContentId,
-    db,
-    output
   });
 };
 
